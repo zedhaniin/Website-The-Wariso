@@ -1,11 +1,26 @@
 import { query } from "@/lib/db";
+import { parseSocialItems } from "@/lib/socials";
 import Link from "next/link";
-import { User } from "lucide-react";
+import { Globe, User } from "lucide-react";
 import AnimatedContent from "../components/ui/AnimatedContent";
 import { SpotlightCard } from "../components/ui/MagicEffects";
-import { InstagramIcon, TikTokIcon } from "../components/ui/BrandIcons";
+import {
+  InstagramIcon,
+  SpotifyIcon,
+  TikTokIcon,
+  XIcon,
+  YouTubeIcon,
+} from "../components/ui/BrandIcons";
 
 export const dynamic = "force-dynamic";
+
+const ICON_MAP = {
+  instagram: InstagramIcon,
+  tiktok: TikTokIcon,
+  youtube: YouTubeIcon,
+  spotify: SpotifyIcon,
+  x: XIcon,
+};
 
 const mockMembersFallback = [
   { id: 1, name: "Aziz", role: "Vocalist", photo_url: "/images/aziz.jpeg", social_links: JSON.stringify({ instagram: "@aziz_wariso" }) },
@@ -39,27 +54,7 @@ export default async function MembersPage() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {displayMembers.map((member, idx) => {
-          let igLink = "";
-          let ttLink = "";
-
-          try {
-            const links =
-              typeof member.social_links === "string"
-                ? JSON.parse(member.social_links)
-                : member.social_links;
-            if (links?.instagram) {
-              const raw = links.instagram.trim();
-              igLink = raw.startsWith("http")
-                ? raw
-                : `https://instagram.com/${raw.replace("@", "")}`;
-            }
-            if (links?.tiktok) {
-              const raw = links.tiktok.trim();
-              ttLink = raw.startsWith("http")
-                ? raw
-                : `https://tiktok.com/@${raw.replace("@", "")}`;
-            }
-          } catch {}
+          const socialItems = parseSocialItems(member.social_links);
 
           return (
             <AnimatedContent key={member.id} delay={idx * 0.06}>
@@ -86,29 +81,22 @@ export default async function MembersPage() {
                     </span>
                   </Link>
 
-                  <div className="flex items-center gap-2">
-                    {igLink && (
-                      <a
-                        href={igLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Instagram"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-[#ff2a54] hover:bg-[#ff2a54] hover:text-white"
-                      >
-                        <InstagramIcon className="h-4 w-4" />
-                      </a>
-                    )}
-                    {ttLink && (
-                      <a
-                        href={ttLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="TikTok"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-[#ff2a54] hover:bg-[#ff2a54] hover:text-white"
-                      >
-                        <TikTokIcon className="h-4 w-4" />
-                      </a>
-                    )}
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    {socialItems.map((item) => {
+                      const Icon = ICON_MAP[item.key] || Globe;
+                      return (
+                        <a
+                          key={item.key}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={item.label}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-[#ff2a54] hover:bg-[#ff2a54] hover:text-white"
+                        >
+                          <Icon className="h-4 w-4" />
+                        </a>
+                      );
+                    })}
                     <Link
                       href={`/members/${member.id}`}
                       title="Detail Profile"

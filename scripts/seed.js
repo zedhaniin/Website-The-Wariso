@@ -15,8 +15,8 @@ for (const envFile of [".env.local", ".env"]) {
 
 const hasCloudinary = Boolean(
   process.env.CLOUDINARY_CLOUD_NAME &&
-    process.env.CLOUDINARY_API_KEY &&
-    process.env.CLOUDINARY_API_SECRET
+  process.env.CLOUDINARY_API_KEY &&
+  process.env.CLOUDINARY_API_SECRET
 );
 
 if (hasCloudinary) {
@@ -88,6 +88,8 @@ async function main() {
         \`location\` VARCHAR(255) NOT NULL,
         \`description\` TEXT NOT NULL,
         \`cover_photo_url\` TEXT NOT NULL,
+        \`lineup\` TEXT NULL,
+        \`documentation\` TEXT NULL,
         \`createdAt\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         \`updatedAt\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
         PRIMARY KEY (\`id\`)
@@ -149,12 +151,14 @@ async function main() {
       },
     ];
 
+    const defaultLineup = [];
     for (const m of membersData) {
       const photo_url = await resolveImageUrl(m.localPhoto);
-      await conn.execute(
+      const [res] = await conn.execute(
         "INSERT INTO `Member` (`name`, `role`, `photo_url`, `social_links`, `bio`, `createdAt`, `updatedAt`) VALUES (?, ?, ?, ?, ?, NOW(3), NOW(3))",
         [m.name, m.role, photo_url, m.social_links, m.bio]
       );
+      defaultLineup.push({ id: res.insertId, name: m.name, role: m.role, photo_url });
     }
 
     const eventsData = [
@@ -165,6 +169,7 @@ async function main() {
         location: "AUDITORIUM SERBAGUNA",
         description: "Pertunjukan malam penutup pentas seni tahunan dengan lagu-lagu aransemen spesial.",
         localPhoto: "/images/simphony.jpeg",
+        localDocs: ["/images/simphony.jpeg", "/images/simphony-2.jpeg", "/images/rehearsal.jpeg", "/images/wariso.jpeg"],
       },
       {
         id: 2,
@@ -173,6 +178,7 @@ async function main() {
         location: "PANGGUNG UTAMA SMA",
         description: "Penampilan panggung penuh energi yang membakar antusiasme penonton di puncak festival sekolah.",
         localPhoto: "/images/mpp_fest.jpeg",
+        localDocs: ["/images/mpp_fest.jpeg", "/images/rehearsal.jpeg", "/images/simphony.jpeg", "/images/wariso.jpeg"],
       },
       {
         id: 3,
@@ -181,14 +187,17 @@ async function main() {
         location: "SMK Negeri 1 Purwokerto",
         description: "Membawa nama The Wariso di festival seni antar sekolah terbesar awal tahun.",
         localPhoto: "/images/saf-2025.jpg",
+        localDocs: ["/images/saf-2025.jpg", "/images/simphony-2.jpeg", "/images/haniin-2.jpeg", "/images/lail-2.jpeg"],
       },
     ];
 
     for (const e of eventsData) {
       const cover_photo_url = await resolveImageUrl(e.localPhoto);
+      const docUrls = [];
+      for (const d of e.localDocs) docUrls.push(await resolveImageUrl(d));
       await conn.execute(
-        "INSERT INTO `Event` (`id`, `title`, `date`, `location`, `description`, `cover_photo_url`, `createdAt`, `updatedAt`) VALUES (?, ?, ?, ?, ?, ?, NOW(3), NOW(3))",
-        [e.id, e.title, e.date, e.location, e.description, cover_photo_url]
+        "INSERT INTO `Event` (`id`, `title`, `date`, `location`, `description`, `cover_photo_url`, `lineup`, `documentation`, `createdAt`, `updatedAt`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(3), NOW(3))",
+        [e.id, e.title, e.date, e.location, e.description, cover_photo_url, JSON.stringify(defaultLineup), JSON.stringify(docUrls)]
       );
     }
 

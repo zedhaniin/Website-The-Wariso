@@ -1,4 +1,5 @@
 import { query, queryOne } from "@/lib/db";
+import { parseSocialItems } from "@/lib/socials";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import BlurFade from "../../components/ui/BlurFade";
@@ -74,29 +75,6 @@ const fallbackEvents = [
   },
 ];
 
-function parseSocialLinks(rawLinks) {
-  let igUrl = "";
-  let ttUrl = "";
-
-  try {
-    const parsed = typeof rawLinks === "string" ? JSON.parse(rawLinks) : rawLinks;
-    if (parsed?.instagram) {
-      const val = parsed.instagram.trim();
-      igUrl = val.startsWith("http")
-        ? val
-        : `https://instagram.com/${val.replace("@", "")}`;
-    }
-    if (parsed?.tiktok) {
-      const val = parsed.tiktok.trim();
-      ttUrl = val.startsWith("http")
-        ? val
-        : `https://tiktok.com/@${val.replace("@", "")}`;
-    }
-  } catch {}
-
-  return { igUrl, ttUrl };
-}
-
 export default async function MemberDetailPage({ params }) {
   const { id } = await params;
   const numericId = parseInt(id, 10);
@@ -133,7 +111,7 @@ export default async function MemberDetailPage({ params }) {
     lineup.length > 1 ? lineup[(currentIndex + 1) % lineup.length] : null;
 
   const displayEvents = events.length > 0 ? events : fallbackEvents;
-  const { igUrl, ttUrl } = parseSocialLinks(member.social_links);
+  const socialItems = parseSocialItems(member.social_links);
 
   return (
     <div className="mx-auto max-w-6xl px-6 pt-10 pb-24 md:px-8">
@@ -207,8 +185,7 @@ export default async function MemberDetailPage({ params }) {
               {/* Follow Member on + Expanding Circular Icons */}
               <SocialFollowPills
                 memberName={member.name}
-                igUrl={igUrl}
-                ttUrl={ttUrl}
+                socials={socialItems}
               />
             </div>
           </div>

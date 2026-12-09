@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { Camera, Loader2, UploadCloud } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function ImageUploadDropzone({
   name = "photo",
@@ -121,76 +123,101 @@ export default function ImageUploadDropzone({
   const displaySrc = localPreview || imageUrl;
 
   return (
-    <div className="form-group">
-      <label>{label}</label>
+    <div className="space-y-2">
+      <label className="block text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+        {label}
+      </label>
 
       {/* Hidden Input to store Cloudinary / Image URL for Server Actions */}
       <input type="hidden" name={name} value={imageUrl} />
 
-      {/* Interactive Drag & Drop Box */}
+      {/* Glassmorphic Drag & Drop Box */}
       <div
-        className={`dropzone-box ${isDragging ? "dragging" : ""}`}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onClick={() => !isUploading && inputRef.current?.click()}
+        className={cn(
+          "group relative flex min-h-[160px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed bg-white/[0.03] backdrop-blur-xl transition-all duration-300",
+          isDragging
+            ? "border-[#ff2a54] bg-[#ff2a54]/10"
+            : "border-white/15 hover:border-white/30 hover:bg-white/[0.05]"
+        )}
       >
         <input
           ref={inputRef}
           id={`file-input-${name}-${folder}`}
           type="file"
           accept="image/*"
-          style={{ display: "none" }}
+          className="hidden"
           onChange={handleInputChange}
         />
 
         {displaySrc ? (
-          <div className="dropzone-preview">
-            <img src={displaySrc} alt="Preview" />
+          <div className="relative h-48 w-full">
+            <img
+              src={displaySrc}
+              alt="Preview"
+              className="h-full w-full object-cover"
+            />
             <div
-              className="dropzone-overlay"
-              style={isUploading ? { opacity: 1 } : undefined}
+              className={cn(
+                "absolute inset-0 flex items-center justify-center gap-2 bg-black/65 text-sm font-semibold text-white backdrop-blur-xs transition-opacity duration-300",
+                isUploading ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              )}
             >
-              <span>
-                {isUploading
-                  ? "⏳ Mengunggah ke Cloudinary..."
-                  : "📷 Klik / Drag foto di sini untuk mengganti"}
-              </span>
+              {isUploading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin text-[#ff4d70]" />
+                  <span>Mengunggah ke Cloudinary...</span>
+                </>
+              ) : (
+                <>
+                  <Camera className="h-4 w-4 text-[#ff4d70]" />
+                  <span>Klik atau drag foto ke sini untuk mengganti</span>
+                </>
+              )}
             </div>
           </div>
         ) : (
-          <div className="dropzone-placeholder">
-            <div className="dropzone-icon">{isUploading ? "⏳" : "📁"}</div>
-            <strong>
-              {isUploading ? "Mengunggah ke Cloudinary..." : "Drag & Drop foto ke sini"}
-            </strong>
-            <span>
-              atau <span className="browse-text">klik untuk pilih foto dari File Explorer</span>
-            </span>
+          <div className="flex flex-col items-center gap-2 p-6 text-center text-zinc-400">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#ff4d70]">
+              {isUploading ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                <UploadCloud className="h-5 w-5" />
+              )}
+            </div>
+            <p className="text-sm font-semibold text-white">
+              {isUploading
+                ? "Mengunggah ke Cloudinary..."
+                : "Drag & Drop foto ke sini"}
+            </p>
+            <p className="text-xs text-zinc-400">
+              atau{" "}
+              <span className="font-semibold text-[#ff4d70] underline">
+                klik untuk pilih file
+              </span>
+            </p>
           </div>
         )}
       </div>
 
       {uploadError && (
-        <p style={{ color: "#ff4d4d", fontSize: "0.85rem", marginTop: "0.4rem" }}>
-          {uploadError}
-        </p>
+        <p className="text-xs font-medium text-red-400">{uploadError}</p>
       )}
 
       {/* Paste URL Option */}
-      <div style={{ marginTop: "0.5rem" }}>
-        <input
-          type="text"
-          className="admin-input"
-          placeholder="Atau paste URL Foto (misal: https://res.cloudinary.com/...)"
-          value={imageUrl}
-          onChange={(e) => {
-            setLocalPreview("");
-            setImageUrl(e.target.value);
-          }}
-          style={{ fontSize: "0.85rem", padding: "0.6rem 0.9rem" }}
-        />
-      </div>
+      <input
+        type="text"
+        placeholder="Atau paste URL Foto (misal: https://res.cloudinary.com/...)"
+        value={imageUrl}
+        onChange={(e) => {
+          setLocalPreview("");
+          setImageUrl(e.target.value);
+        }}
+        className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 backdrop-blur-md outline-none transition focus:border-[#ff2a54]/60 focus:bg-white/[0.08]"
+      />
     </div>
   );
 }

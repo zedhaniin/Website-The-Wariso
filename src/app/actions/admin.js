@@ -20,13 +20,22 @@ export async function addMember(formData) {
   const role = formData.get("role");
   const secondary_role = formData.get("secondary_role");
   const rawPhoto = formData.get("photo");
+  const rawSocialLinks = formData.get("social_links");
   const ig = formData.get("ig");
   const tt = formData.get("tt");
   const bio = formData.get("bio") || null;
 
   const photo_url = await uploadImageToCloudinary(rawPhoto, "the-wariso/members");
   const fullRole = secondary_role ? `${role} / ${secondary_role}` : role;
-  const social_links = JSON.stringify({ instagram: ig || "", tiktok: tt || "" });
+  let social_links = JSON.stringify({ instagram: ig || "", tiktok: tt || "" });
+  if (rawSocialLinks) {
+    try {
+      const parsed = JSON.parse(rawSocialLinks);
+      if (parsed && typeof parsed === "object") {
+        social_links = JSON.stringify(parsed);
+      }
+    } catch { }
+  }
 
   await execute(
     "INSERT INTO `Member` (`name`, `role`, `photo_url`, `social_links`, `bio`, `createdAt`, `updatedAt`) VALUES (?, ?, ?, ?, ?, NOW(3), NOW(3))",
@@ -48,13 +57,22 @@ export async function updateMember(formData) {
   const role = formData.get("role");
   const secondary_role = formData.get("secondary_role");
   const rawPhoto = formData.get("photo");
+  const rawSocialLinks = formData.get("social_links");
   const ig = formData.get("ig");
   const tt = formData.get("tt");
   const bio = formData.get("bio") || null;
 
   const photo_url = await uploadImageToCloudinary(rawPhoto, "the-wariso/members");
   const fullRole = secondary_role ? `${role} / ${secondary_role}` : role;
-  const social_links = JSON.stringify({ instagram: ig || "", tiktok: tt || "" });
+  let social_links = JSON.stringify({ instagram: ig || "", tiktok: tt || "" });
+  if (rawSocialLinks) {
+    try {
+      const parsed = JSON.parse(rawSocialLinks);
+      if (parsed && typeof parsed === "object") {
+        social_links = JSON.stringify(parsed);
+      }
+    } catch { }
+  }
 
   await execute(
     "UPDATE `Member` SET `name` = ?, `role` = ?, `photo_url` = ?, `social_links` = ?, `bio` = ?, `updatedAt` = NOW(3) WHERE `id` = ?",
@@ -81,6 +99,51 @@ export async function deleteMember(formData) {
   revalidatePath("/admin");
 }
 
+async function sanitizeLineupJson(rawLineup) {
+  if (!rawLineup) return null;
+  try {
+    const parsed = JSON.parse(rawLineup);
+    if (!Array.isArray(parsed)) return null;
+    const cleaned = [];
+    for (const item of parsed) {
+      const name = String(item?.name || "").trim();
+      const role = String(item?.role || "").trim();
+      if (!name) continue;
+      const photo_url = await uploadImageToCloudinary(
+        item?.photo_url || "/images/wariso.jpeg",
+        "the-wariso/events"
+      );
+      cleaned.push({
+        ...(item?.id ? { id: item.id } : {}),
+        name,
+        role: role || "Member",
+        photo_url: photo_url || "/images/wariso.jpeg",
+      });
+    }
+    return cleaned.length > 0 ? JSON.stringify(cleaned) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function sanitizeDocsJson(rawDocs) {
+  if (!rawDocs) return null;
+  try {
+    const parsed = JSON.parse(rawDocs);
+    if (!Array.isArray(parsed)) return null;
+    const cleaned = [];
+    for (const url of parsed) {
+      const val = String(url || "").trim();
+      if (!val) continue;
+      const uploaded = await uploadImageToCloudinary(val, "the-wariso/events");
+      if (uploaded) cleaned.push(uploaded);
+    }
+    return cleaned.length > 0 ? JSON.stringify(cleaned) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function addEvent(formData) {
   await assertAdminSession();
 
@@ -90,12 +153,14 @@ export async function addEvent(formData) {
   const location = formData.get("location");
   const rawPhoto = formData.get("photo");
   const description = formData.get("description");
+  const lineup = await sanitizeLineupJson(formData.get("lineup"));
+  const documentation = await sanitizeDocsJson(formData.get("documentation"));
 
   const cover_photo_url = await uploadImageToCloudinary(rawPhoto, "the-wariso/events");
 
   await execute(
-    "INSERT INTO `Event` (`title`, `date`, `location`, `cover_photo_url`, `description`, `createdAt`, `updatedAt`) VALUES (?, ?, ?, ?, ?, NOW(3), NOW(3))",
-    [title, date, location, cover_photo_url || "", description]
+    "INSERT INTO `Event` (`title`, `date`, `location`, `cover_photo_url`, `lineup`, `documentation`, `description`, `createdAt`, `updatedAt`) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(3), NOW(3))",
+    [title, date, location, cover_photo_url || "", lineup, documentation, description]
   );
 
   revalidatePath("/events");
@@ -114,12 +179,14 @@ export async function updateEvent(formData) {
   const location = formData.get("location");
   const rawPhoto = formData.get("photo");
   const description = formData.get("description");
+  const lineup = await sanitizeLineupJson(formData.get("lineup"));
+  const documentation = await sanitizeDocsJson(formData.get("documentation"));
 
   const cover_photo_url = await uploadImageToCloudinary(rawPhoto, "the-wariso/events");
 
   await execute(
-    "UPDATE `Event` SET `title` = ?, `date` = ?, `location` = ?, `cover_photo_url` = ?, `description` = ?, `updatedAt` = NOW(3) WHERE `id` = ?",
-    [title, date, location, cover_photo_url || "", description, id]
+    "UPDATE `Event` SET `title` = ?, `date` = ?, `location` = ?, `cover_photo_url` = ?, `lineup` = ?, `documentation` = ?, `description` = ?, `updatedAt` = NOW(3) WHERE `id` = ?",
+    [title, date, location, cover_photo_url || "", lineup, documentation, description, id]
   );
 
   revalidatePath("/events");
@@ -152,6 +219,20 @@ export async function addGalleryPhoto(formData) {
     "INSERT INTO `Gallery` (`photo_url`, `caption`, `createdAt`) VALUES (?, ?, NOW(3))",
     [photo_url || "", caption]
   );
+
+  revalidatePath("/gallery");
+  revalidatePath("/admin");
+}
+
+export async function updateGalleryPhoto(formData) {
+  await assertAdminSession();
+
+  const id = parseInt(formData.get("id"), 10);
+  if (!id) return;
+
+  const caption = formData.get("caption")?.toString().trim() || null;
+
+  await execute("UPDATE `Gallery` SET `caption` = ? WHERE `id` = ?", [caption, id]);
 
   revalidatePath("/gallery");
   revalidatePath("/admin");

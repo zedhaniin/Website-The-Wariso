@@ -84,7 +84,32 @@ export default async function EventDetailPage({ params }) {
 
   const fallback = fallbackEventsData[id] || fallbackEventsData["1"];
   const event = dbEvent || fallback;
-  const displayMembers = members.length > 0 ? members : fallbackMembers;
+
+  let parsedLineup = [];
+  if (event.lineup) {
+    try {
+      const arr = typeof event.lineup === "string" ? JSON.parse(event.lineup) : event.lineup;
+      if (Array.isArray(arr) && arr.length > 0) parsedLineup = arr;
+    } catch {}
+  }
+
+  let parsedDocs = [];
+  if (event.documentation) {
+    try {
+      const arr =
+        typeof event.documentation === "string"
+          ? JSON.parse(event.documentation)
+          : event.documentation;
+      if (Array.isArray(arr) && arr.length > 0) parsedDocs = arr;
+    } catch {}
+  }
+
+  const displayMembers =
+    parsedLineup.length > 0
+      ? parsedLineup
+      : members.length > 0
+      ? members
+      : fallbackMembers;
 
   const formattedDate = event.date
     ? new Date(event.date)
@@ -97,7 +122,10 @@ export default async function EventDetailPage({ params }) {
     : "";
 
   const coverPhoto = event.cover_photo_url || "/images/mpp_fest.jpeg";
-  const documentation = fallbackEventsData[id]?.documentation || [coverPhoto];
+  const documentation =
+    parsedDocs.length > 0
+      ? parsedDocs
+      : fallbackEventsData[id]?.documentation || [coverPhoto];
   const stageNum = !Number.isNaN(numericId)
     ? String(numericId).padStart(2, "0")
     : "01";
