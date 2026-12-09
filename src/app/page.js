@@ -171,44 +171,6 @@ export default async function Home() {
         </AnimatedContent>
       </section>
 
-      {/* Full-Width Infinite Image Marquee */}
-      <section className="space-y-6 overflow-hidden">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-6 sm:flex-row sm:items-end md:px-8">
-          <div>
-            <span className="section-tag">SNAPSHOTTED MOMENTS</span>
-            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              Dokumentasi Panggung &amp; Latihan
-            </h2>
-          </div>
-          <Link
-            href="/gallery"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-[#ff4d70]"
-          >
-            Klik foto untuk buka galeri
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-
-        <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-white/[0.015] py-5">
-          <div className="animate-marquee gap-4 px-2">
-            {[...marqueeImages, ...marqueeImages].map((img, i) => (
-              <Link
-                key={`${img.alt}-${i}`}
-                href="/gallery"
-                className="group relative block h-44 w-64 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:h-52 sm:w-76"
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="h-full w-full object-cover grayscale brightness-75 transition-all duration-500 group-hover:scale-108 group-hover:grayscale-0 group-hover:brightness-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-0" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Band Profile & Story Section */}
       <section className="mx-auto max-w-7xl px-6 md:px-8">
         <div className="grid gap-6 md:grid-cols-3">
@@ -245,6 +207,44 @@ export default async function Home() {
               </SpotlightCard>
             </AnimatedContent>
           ))}
+        </div>
+      </section>
+
+      {/* Full-Width Infinite Image Marquee */}
+      <section className="space-y-6 overflow-hidden">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-6 sm:flex-row sm:items-end md:px-8">
+          <div>
+            <span className="section-tag">SNAPSHOTTED MOMENTS</span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Dokumentasi Panggung &amp; Latihan
+            </h2>
+          </div>
+          <Link
+            href="/gallery"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-[#ff4d70]"
+          >
+            Klik foto untuk buka galeri
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+
+        <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-white/[0.015] py-5">
+          <div className="animate-marquee gap-4 px-2">
+            {[...marqueeImages, ...marqueeImages].map((img, i) => (
+              <Link
+                key={`${img.alt}-${i}`}
+                href="/gallery"
+                className="group relative block h-44 w-64 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:h-52 sm:w-76"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="h-full w-full object-cover grayscale brightness-75 transition-all duration-500 group-hover:scale-108 group-hover:grayscale-0 group-hover:brightness-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-0" />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
