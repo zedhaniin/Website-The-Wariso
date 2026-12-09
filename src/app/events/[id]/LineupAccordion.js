@@ -52,8 +52,8 @@ export default function LineupAccordion({ members = [] }) {
             className={cn(
               "relative flex-none cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b10] transition-[height,border-color,box-shadow] duration-500 ease-out md:h-full md:flex-1",
               isActive
-                ? "h-[300px] border-white/25 shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
-                : "h-[74px]"
+                ? "h-[280px] border-white/25 shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
+                : "h-[68px]"
             )}
           >
             {/* Member Photo */}
@@ -61,7 +61,7 @@ export default function LineupAccordion({ members = [] }) {
               src={member.photo_url || "/images/wariso.jpeg"}
               alt={member.name}
               className={cn(
-                "absolute inset-0 h-full w-full object-cover object-top transition-all duration-500",
+                "absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-all duration-500",
                 isActive
                   ? "scale-105 grayscale-0 brightness-100"
                   : "scale-100 grayscale-[65%] brightness-75"

@@ -125,7 +125,7 @@ export default function AdminDashboardClient({
   const latestEvent = initialEvents[0];
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-10 pb-24 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-6 pb-20 sm:px-5 sm:pt-10 sm:pb-24 md:px-8">
       {/* Top Header */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
@@ -548,8 +548,8 @@ export default function AdminDashboardClient({
                 </form>
               )}
 
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
+              <div className="-mx-2 overflow-x-auto px-2">
+                <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-white/10 text-xs font-semibold tracking-wider text-zinc-400 uppercase">
                       <th className="px-4 py-3">Foto</th>
@@ -812,8 +812,8 @@ export default function AdminDashboardClient({
                 </form>
               )}
 
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
+              <div className="-mx-2 overflow-x-auto px-2">
+                <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-white/10 text-xs font-semibold tracking-wider text-zinc-400 uppercase">
                       <th className="px-4 py-3">Cover</th>

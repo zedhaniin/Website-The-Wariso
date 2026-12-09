@@ -90,7 +90,7 @@ export default async function EventDetailPage({ params }) {
     try {
       const arr = typeof event.lineup === "string" ? JSON.parse(event.lineup) : event.lineup;
       if (Array.isArray(arr) && arr.length > 0) parsedLineup = arr;
-    } catch {}
+    } catch { }
   }
 
   let parsedDocs = [];
@@ -101,15 +101,15 @@ export default async function EventDetailPage({ params }) {
           ? JSON.parse(event.documentation)
           : event.documentation;
       if (Array.isArray(arr) && arr.length > 0) parsedDocs = arr;
-    } catch {}
+    } catch { }
   }
 
   const displayMembers =
     parsedLineup.length > 0
       ? parsedLineup
       : members.length > 0
-      ? members
-      : fallbackMembers;
+        ? members
+        : fallbackMembers;
 
   const formattedDate = event.date
     ? new Date(event.date)
@@ -131,12 +131,12 @@ export default async function EventDetailPage({ params }) {
     : "01";
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-10 pb-24 md:px-8">
+    <div className="mx-auto max-w-6xl px-5 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24 md:px-8">
       {/* Back Button */}
-      <div className="mb-8">
+      <div className="mb-6 sm:mb-8">
         <Link
           href="/events"
-          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/10"
+          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/10 sm:px-5 sm:py-2.5 sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Kembali ke Events
@@ -157,29 +157,29 @@ export default async function EventDetailPage({ params }) {
             </div>
 
             {/* Stage Title, Date, Location & About Event */}
-            <div className="flex flex-col justify-center space-y-5 p-7 sm:p-10 md:col-span-6">
+            <div className="flex flex-col justify-center space-y-4 p-5 sm:space-y-5 sm:p-10 md:col-span-6">
               <div className="flex items-start justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider text-[#ff4d70] uppercase">
+                <div className="space-y-1.5 sm:space-y-2">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold tracking-wider text-[#ff4d70] uppercase sm:text-xs">
                     <span>{formattedDate}</span>
                     <span className="text-zinc-500">•</span>
                     <span>{event.location}</span>
                   </div>
                 </div>
-                <span className="font-display text-4xl font-extrabold tracking-tight text-white/15">
+                <span className="font-display text-3xl font-extrabold tracking-tight text-white/15 sm:text-4xl">
                   {stageNum}
                 </span>
               </div>
 
-              <h1 className="text-gradient font-display text-3xl font-extrabold sm:text-4xl">
+              <h1 className="text-gradient font-display text-2xl font-extrabold sm:text-4xl">
                 {event.title}
               </h1>
 
-              <div className="border-t border-white/10 pt-5">
-                <h2 className="font-display text-sm font-bold tracking-wider text-zinc-300 uppercase">
+              <div className="border-t border-white/10 pt-4 sm:pt-5">
+                <h2 className="font-display text-xs font-bold tracking-wider text-zinc-300 uppercase sm:text-sm">
                   Tentang Event Ini
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:mt-2.5 sm:text-base">
                   {event.description}
                 </p>
               </div>
@@ -189,7 +189,7 @@ export default async function EventDetailPage({ params }) {
       </BlurFade>
 
       {/* Event Documentation Photos */}
-      <BlurFade delay={0.08} yOffset={16} className="mt-16 space-y-6">
+      <BlurFade delay={0.08} yOffset={16} className="mt-12 space-y-5 sm:mt-16 sm:space-y-6">
         <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <span className="section-tag">DOCUMENTATION</span>
@@ -206,7 +206,7 @@ export default async function EventDetailPage({ params }) {
       </BlurFade>
 
       {/* Final Section: Stage Lineup Accordion Gallery */}
-      <BlurFade delay={0.14} yOffset={16} className="mt-16 space-y-6">
+      <BlurFade delay={0.14} yOffset={16} className="mt-12 space-y-5 sm:mt-16 sm:space-y-6">
         <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <span className="section-tag">STAGE LINEUP</span>

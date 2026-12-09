@@ -11,21 +11,30 @@ export default function AccordionGallery({ items = [] }) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-    if (!isDesktop) return;
+    const mq = window.matchMedia("(min-width: 768px)");
 
-    panelRefs.current.forEach((el, idx) => {
-      if (!el) return;
-      gsap.to(el, {
-        flexGrow: idx === activeIndex ? 3.2 : 1,
-        duration: 0.55,
-        ease: "power3.out",
+    const applyLayout = () => {
+      panelRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        if (mq.matches) {
+          gsap.to(el, {
+            flexGrow: idx === activeIndex ? 3.2 : 1,
+            duration: 0.55,
+            ease: "power3.out",
+          });
+        } else {
+          gsap.set(el, { clearProps: "flexGrow" });
+        }
       });
-    });
+    };
+
+    applyLayout();
+    mq.addEventListener("change", applyLayout);
+    return () => mq.removeEventListener("change", applyLayout);
   }, [activeIndex]);
 
   return (
-    <div className="flex flex-col gap-4 md:h-[440px] md:flex-row md:gap-3">
+    <div className="flex flex-col gap-3 md:h-[440px] md:flex-row">
       {items.map((item, idx) => {
         const isActive = idx === activeIndex;
         return (
@@ -37,10 +46,10 @@ export default function AccordionGallery({ items = [] }) {
             onMouseEnter={() => setActiveIndex(idx)}
             onClick={() => setActiveIndex(idx)}
             className={cn(
-              "group relative flex min-h-[220px] flex-1 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border transition-colors duration-300 md:min-h-0",
+              "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-400 md:min-h-0 md:flex-1",
               isActive
-                ? "border-[#ff2a54]/60 shadow-[0_0_35px_rgba(255,42,84,0.2)]"
-                : "border-white/10 hover:border-white/25"
+                ? "min-h-[250px] border-[#ff2a54]/60 shadow-[0_0_35px_rgba(255,42,84,0.2)]"
+                : "min-h-[135px] border-white/10 hover:border-white/25"
             )}
           >
             {/* Background photo */}
@@ -65,11 +74,11 @@ export default function AccordionGallery({ items = [] }) {
               )}
             />
 
-            {/* Top Watermark Number (matching Story Cards style) */}
-            <div className="relative z-10 flex items-start justify-end p-6 pb-0">
+            {/* Top Watermark Number */}
+            <div className="relative z-10 flex items-start justify-end p-5 pb-0 sm:p-6 sm:pb-0">
               <span
                 className={cn(
-                  "font-display text-4xl font-extrabold tracking-tight transition-colors duration-300",
+                  "font-display text-3xl font-extrabold tracking-tight transition-colors duration-300 sm:text-4xl",
                   isActive ? "text-[#ff2a54]/55" : "text-white/15"
                 )}
               >
@@ -78,17 +87,24 @@ export default function AccordionGallery({ items = [] }) {
             </div>
 
             {/* Bottom Content */}
-            <div className="relative z-10 p-6">
-              <span
-                className={cn(
-                  "block text-[11px] font-bold tracking-[0.22em] uppercase transition-colors",
-                  isActive ? "text-[#ff4d70]" : "text-zinc-400"
+            <div className="relative z-10 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={cn(
+                    "block text-[11px] font-bold tracking-[0.22em] uppercase transition-colors",
+                    isActive ? "text-[#ff4d70]" : "text-zinc-400"
+                  )}
+                >
+                  {item.tag}
+                </span>
+                {!isActive && (
+                  <span className="text-[11px] text-zinc-400 md:hidden">
+                    Ketuk untuk buka
+                  </span>
                 )}
-              >
-                {item.tag}
-              </span>
+              </div>
 
-              <h3 className="mt-1 font-display text-2xl font-bold text-white md:text-3xl">
+              <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl md:text-3xl">
                 {item.title}
               </h3>
 
@@ -96,7 +112,7 @@ export default function AccordionGallery({ items = [] }) {
                 className={cn(
                   "overflow-hidden transition-all duration-500",
                   isActive
-                    ? "mt-3 max-h-40 opacity-100"
+                    ? "mt-3 max-h-44 opacity-100"
                     : "mt-0 max-h-0 opacity-0 md:max-h-0"
                 )}
               >

@@ -41,18 +41,18 @@ export default async function MembersPage() {
   const displayMembers = members.length > 0 ? members : mockMembersFallback;
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-12 pb-24 md:px-8">
-      <AnimatedContent className="mb-12 text-center">
+    <div className="mx-auto max-w-7xl px-5 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24 md:px-8">
+      <AnimatedContent className="mb-8 text-center sm:mb-12">
         <span className="section-tag">THE LINEUP</span>
-        <h1 className="text-gradient mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+        <h1 className="text-gradient mt-2 font-display text-3xl font-extrabold sm:text-5xl">
           Anggota The Wariso
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+        <p className="mx-auto mt-2.5 max-w-xl text-sm text-zinc-400 sm:mt-3 sm:text-base">
           Formasi utama musisi di balik setiap aksi panggung The Wariso.
         </p>
       </AnimatedContent>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {displayMembers.map((member, idx) => {
           const socialItems = parseSocialItems(member.social_links);
 
@@ -61,22 +61,22 @@ export default async function MembersPage() {
               <SpotlightCard className="group flex h-full flex-col overflow-hidden hover:-translate-y-1.5">
                 <Link
                   href={`/members/${member.id}`}
-                  className="relative block aspect-[4/5] overflow-hidden"
+                  className="relative block aspect-[4/4] overflow-hidden sm:aspect-[4/5]"
                 >
                   <img
                     src={member.photo_url || "/images/wariso.jpeg"}
                     alt={member.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent" />
                 </Link>
 
-                <div className="flex flex-1 items-center justify-between gap-4 p-5">
-                  <Link href={`/members/${member.id}`} className="group/name">
-                    <h3 className="font-display text-2xl font-bold text-white transition-colors group-hover/name:text-[#ff4d70]">
+                <div className="flex flex-1 items-center justify-between gap-3 p-4 sm:gap-4 sm:p-5">
+                  <Link href={`/members/${member.id}`} className="min-w-0 group/name">
+                    <h3 className="truncate font-display text-xl font-bold text-white transition-colors group-hover/name:text-[#ff4d70] sm:text-2xl">
                       {member.name}
                     </h3>
-                    <span className="mt-0.5 block text-sm font-medium text-zinc-400 transition-colors group-hover/name:text-zinc-200">
+                    <span className="mt-0.5 block truncate text-xs font-medium text-zinc-400 transition-colors group-hover/name:text-zinc-200 sm:text-sm">
                       {member.role}
                     </span>
                   </Link>

@@ -22,8 +22,16 @@ export default function TiltedCard({
   const rotateY = useSpring(useMotionValue(0), springValues);
   const scale = useSpring(1, springValues);
 
-  function handleMouse(e) {
-    if (!ref.current) return;
+  function canHover(e) {
+    if (e?.pointerType === "touch") return false;
+    if (typeof window !== "undefined" && window.matchMedia) {
+      return window.matchMedia("(hover: hover)").matches;
+    }
+    return true;
+  }
+
+  function handlePointerMove(e) {
+    if (!ref.current || !canHover(e)) return;
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
     const offsetY = e.clientY - rect.top - rect.height / 2;
@@ -35,11 +43,12 @@ export default function TiltedCard({
     rotateY.set(rotationY);
   }
 
-  function handleMouseEnter() {
+  function handlePointerEnter(e) {
+    if (!canHover(e)) return;
     scale.set(scaleOnHover);
   }
 
-  function handleMouseLeave() {
+  function handlePointerLeave() {
     scale.set(1);
     rotateX.set(0);
     rotateY.set(0);
@@ -48,9 +57,9 @@ export default function TiltedCard({
   return (
     <div
       ref={ref}
-      onMouseMove={handleMouse}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
       className={cn("relative [perspective:900px]", className)}
     >
       <motion.div

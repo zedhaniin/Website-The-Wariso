@@ -28,14 +28,14 @@ export default async function GalleryPage() {
   const displayGallery = gallery.length > 0 ? gallery : mockGalleryFallback;
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-12 pb-24 md:px-8">
-      <BlurFade className="mb-12 text-center" yOffset={14}>
+    <div className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24 md:px-8">
+      <BlurFade className="mb-8 text-center sm:mb-12" yOffset={14}>
         <span className="section-tag">MEMORIES &amp; MOMENTS</span>
-        <h1 className="text-gradient mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+        <h1 className="text-gradient mt-2 font-display text-3xl font-extrabold sm:text-5xl">
           Dokumentasi The Wariso
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
-          Kepingan memori dari panggung dan ruang latihan. Klik foto untuk melihat ukuran penuh.
+        <p className="mx-auto mt-2.5 max-w-xl text-sm text-zinc-400 sm:mt-3 sm:text-base">
+          Kepingan memori dari panggung dan ruang latihan. Ketuk foto untuk melihat ukuran penuh.
         </p>
       </BlurFade>
 

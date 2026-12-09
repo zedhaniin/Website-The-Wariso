@@ -48,20 +48,18 @@ export default async function EventsPage() {
   const displayEvents = events.length > 0 ? events : mockEventsFallback;
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-14 pb-24 md:px-8">
-      <BlurFade className="mb-14 text-center" yOffset={14}>
+    <div className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-24 md:px-8">
+      <BlurFade className="mb-10 text-center sm:mb-14" yOffset={14}>
         <span className="section-tag">ARCHIVES &amp; STAGES</span>
-        <h1 className="text-gradient mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+        <h1 className="text-gradient mt-2 font-display text-3xl font-extrabold sm:text-5xl">
           Jejak Panggung
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+        <p className="mx-auto mt-2.5 max-w-xl text-sm text-zinc-400 sm:mt-3 sm:text-base">
           Kumpulan penampilan panggung, momen festival, dan dokumentasi acara yang telah kami lalui.
         </p>
-
-
       </BlurFade>
 
-      <div className="space-y-8">
+      <div className="space-y-6 sm:space-y-8">
         {displayEvents.map((event, idx) => {
           const isReversed = idx % 2 === 1;
           const stageNum = String(idx + 1).padStart(2, "0");
@@ -92,21 +90,21 @@ export default async function EventsPage() {
 
                     {/* Event Info */}
                     <div
-                      className={`flex flex-col justify-center space-y-3 p-7 sm:p-9 md:col-span-7 ${isReversed ? "md:order-1" : ""
+                      className={`flex flex-col justify-center space-y-2.5 p-5 sm:space-y-3 sm:p-9 md:col-span-7 ${isReversed ? "md:order-1" : ""
                         }`}
                     >
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider text-[#ff4d70] uppercase">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold tracking-wider text-[#ff4d70] uppercase sm:text-xs">
                           <span>{fullDate}</span>
                           <span className="text-zinc-500">•</span>
                           <span>{event.location}</span>
                         </div>
-                        <span className="font-display text-3xl font-extrabold tracking-tight text-white/12 transition-colors duration-300 group-hover:text-[#ff2a54]/40 sm:text-4xl">
+                        <span className="font-display text-2xl font-extrabold tracking-tight text-white/12 transition-colors duration-300 group-hover:text-[#ff2a54]/40 sm:text-4xl">
                           {stageNum}
                         </span>
                       </div>
 
-                      <h2 className="font-display text-2xl font-bold text-white transition-colors duration-300 group-hover:text-[#ff4d70] sm:text-3xl">
+                      <h2 className="font-display text-xl font-bold text-white transition-colors duration-300 group-hover:text-[#ff4d70] sm:text-3xl">
                         {event.title}
                       </h2>
 

@@ -93,11 +93,11 @@ export default async function Home() {
   const displayMembers = members.length > 0 ? members : fallbackMembers;
 
   return (
-    <div className="space-y-24 pb-24">
+    <div className="space-y-16 overflow-x-clip pb-20 sm:space-y-24 sm:pb-24">
       {/* Hero Section */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-12 md:grid-cols-12 md:gap-10 md:px-8 md:pt-20">
-        <AnimatedContent className="space-y-6 md:col-span-7" yOffset={24}>
-          <h1 className="font-display text-3xl leading-[1.06] font-extrabold tracking-tight uppercase sm:text-4xl lg:text-[2.85rem] xl:text-[3.45rem]">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-8 sm:px-6 sm:pt-12 md:grid-cols-12 md:gap-10 md:px-8 md:pt-20">
+        <AnimatedContent className="space-y-5 sm:space-y-6 md:col-span-7" yOffset={24}>
+          <h1 className="font-display text-[2.05rem] leading-[1.06] font-extrabold tracking-tight uppercase sm:text-5xl lg:text-[2.85rem] xl:text-[3.45rem]">
             <span className="text-gradient block sm:whitespace-nowrap">
               WELCOME TO
             </span>
@@ -107,29 +107,37 @@ export default async function Home() {
           </h1>
 
           {/* RotatingText Sub-heading */}
-          <div className="flex flex-wrap items-center gap-2.5 text-lg font-medium text-zinc-200 sm:text-xl">
+          <div className="flex flex-wrap items-center gap-2 text-base font-medium text-zinc-200 sm:gap-2.5 sm:text-xl">
             <span className="text-zinc-400">Merajut energi lewat</span>
             <RotatingText
               texts={[
-                "Energetic Rock",
-                "Soulful Pop",
+                "Cover Songs",
                 "Live Anthems",
-                "Stage Stories",
+                "Stage Performs",
+                "Memorable Experience",
               ]}
               rotationInterval={2600}
-              pillClassName="rounded-xl border border-[#ff2a54]/45 bg-[#ff2a54]/15 px-3.5 py-1 font-display font-bold text-[#ff8fa3] shadow-[0_0_20px_rgba(255,42,84,0.2)]"
+              pillClassName="rounded-xl border border-[#ff2a54]/45 bg-[#ff2a54]/15 px-3 py-1 font-display text-sm font-bold text-[#ff8fa3] shadow-[0_0_20px_rgba(255,42,84,0.2)] sm:px-3.5 sm:text-lg"
             />
           </div>
 
-          <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-lg">
             Lebih dari sekadar harmoni, kami merajut emosi dan cerita melalui setiap nada. Rasakan panggung dan energi musik tak terlupakan bersama kami.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <InteractiveHoverButton href="/events" variant="primary">
+          <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4 sm:pt-2">
+            <InteractiveHoverButton
+              href="/events"
+              variant="primary"
+              className="px-5 py-3 text-xs sm:px-7 sm:py-3.5 sm:text-sm"
+            >
               Live Performances
             </InteractiveHoverButton>
-            <InteractiveHoverButton href="/gallery" variant="secondary">
+            <InteractiveHoverButton
+              href="/gallery"
+              variant="secondary"
+              className="px-5 py-3 text-xs sm:px-7 sm:py-3.5 sm:text-sm"
+            >
               Explore Gallery
             </InteractiveHoverButton>
           </div>
@@ -138,7 +146,7 @@ export default async function Home() {
         {/* Hero Visual (ReactBits TiltedCard + Glassmorphic floating cards) */}
         <AnimatedContent delay={0.12} className="relative md:col-span-5" yOffset={28}>
           <TiltedCard rotateAmplitude={12} scaleOnHover={1.03}>
-            <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0b0b10] shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b0b10] shadow-[0_28px_70px_rgba(0,0,0,0.8)] sm:rounded-3xl">
               <img
                 src="/images/wariso.jpeg"
                 alt="The Wariso Performance"
@@ -148,32 +156,36 @@ export default async function Home() {
           </TiltedCard>
 
           {/* Floating Stat Card 1 (Top Right) */}
-          <div className="animate-float-slow pointer-events-none absolute top-6 -right-3 z-20 flex items-center gap-3.5 rounded-2xl border border-white/12 bg-black/45 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:-right-6">
-            <Music2 className="h-5 w-5 shrink-0 text-[#ff2a54]" />
+          <div className="animate-float-slow pointer-events-none absolute top-3 right-2 z-20 flex items-center gap-2.5 rounded-xl border border-white/12 bg-black/55 px-3 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:top-6 sm:-right-6 sm:gap-3.5 sm:rounded-2xl sm:bg-black/45 sm:px-4 sm:py-3">
+            <Music2 className="h-4 w-4 shrink-0 text-[#ff2a54] sm:h-5 sm:w-5" />
             <div>
-              <p className="font-display text-sm font-bold leading-tight text-white">
+              <p className="font-display text-xs font-bold leading-tight text-white sm:text-sm">
                 Est. 2024
               </p>
-              <p className="text-xs font-medium text-[#ff4d70]">School Band</p>
+              <p className="text-[11px] font-medium text-[#ff4d70] sm:text-xs">
+                School Band
+              </p>
             </div>
           </div>
 
           {/* Floating Stat Card 2 (Lower Left) */}
-          <div className="animate-float-delayed pointer-events-none absolute bottom-10 -left-3 z-20 flex items-center gap-3.5 rounded-2xl border border-white/12 bg-black/45 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:-left-7">
-            <Flame className="h-5 w-5 shrink-0 text-[#ff2a54]" />
+          <div className="animate-float-delayed pointer-events-none absolute bottom-3 left-2 z-20 flex items-center gap-2.5 rounded-xl border border-white/12 bg-black/55 px-3 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:bottom-10 sm:-left-7 sm:gap-3.5 sm:rounded-2xl sm:bg-black/45 sm:px-4 sm:py-3">
+            <Flame className="h-4 w-4 shrink-0 text-[#ff2a54] sm:h-5 sm:w-5" />
             <div>
-              <p className="font-display text-sm font-bold leading-tight text-white">
+              <p className="font-display text-xs font-bold leading-tight text-white sm:text-sm">
                 5+
               </p>
-              <p className="text-xs font-medium text-[#ff4d70]">Live Shows</p>
+              <p className="text-[11px] font-medium text-[#ff4d70] sm:text-xs">
+                Live Shows
+              </p>
             </div>
           </div>
         </AnimatedContent>
       </section>
 
       {/* Band Profile & Story Section */}
-      <section className="mx-auto max-w-7xl px-6 md:px-8">
-        <div className="grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 md:px-8">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {[
             {
               num: "01",
@@ -211,8 +223,8 @@ export default async function Home() {
       </section>
 
       {/* Full-Width Infinite Image Marquee */}
-      <section className="space-y-6 overflow-hidden">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-6 sm:flex-row sm:items-end md:px-8">
+      <section className="space-y-5 overflow-hidden sm:space-y-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-5 sm:flex-row sm:items-end sm:px-6 md:px-8">
           <div>
             <span className="section-tag">SNAPSHOTTED MOMENTS</span>
             <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
@@ -221,25 +233,25 @@ export default async function Home() {
           </div>
           <Link
             href="/gallery"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-[#ff4d70]"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-white transition hover:text-[#ff4d70] sm:text-sm"
           >
             Klik foto untuk buka galeri
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
-        <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-white/[0.015] py-5">
-          <div className="animate-marquee gap-4 px-2">
+        <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-white/[0.015] py-4 sm:py-5">
+          <div className="animate-marquee gap-3 px-2 sm:gap-4">
             {[...marqueeImages, ...marqueeImages].map((img, i) => (
               <Link
                 key={`${img.alt}-${i}`}
                 href="/gallery"
-                className="group relative block h-44 w-64 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:h-52 sm:w-76"
+                className="group relative block h-36 w-52 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:h-52 sm:w-76"
               >
                 <img
                   src={img.src}
                   alt={img.alt}
-                  className="h-full w-full object-cover grayscale brightness-75 transition-all duration-500 group-hover:scale-108 group-hover:grayscale-0 group-hover:brightness-100"
+                  className="h-full w-full object-cover grayscale brightness-75 transition-all duration-500 group-hover:scale-108 group-hover:grayscale-0 group-hover:brightness-100 group-active:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-0" />
               </Link>
@@ -249,8 +261,8 @@ export default async function Home() {
       </section>
 
       {/* Band Milestone & Journey Timeline */}
-      <section className="mx-auto max-w-5xl px-6 md:px-8">
-        <AnimatedContent className="mb-12 text-center">
+      <section className="mx-auto max-w-5xl px-5 sm:px-6 md:px-8">
+        <AnimatedContent className="mb-10 text-center sm:mb-12">
           <span className="section-tag">OUR JOURNEY</span>
           <h2 className="text-gradient mt-2 font-display text-3xl font-bold sm:text-4xl">
             Linimasa &amp; Milestones
@@ -260,22 +272,20 @@ export default async function Home() {
           </p>
         </AnimatedContent>
 
-        <div className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-gradient-to-b before:from-[#ff2a54] before:via-[#ff2a54]/40 before:to-transparent md:before:left-1/2">
+        <div className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-gradient-to-b before:from-[#ff2a54] before:via-[#ff2a54]/40 before:to-transparent sm:space-y-6 md:before:left-1/2">
           {timelineItems.map((item, idx) => {
             const isLeft = idx % 2 === 0;
             return (
               <AnimatedContent
                 key={item.title}
                 delay={idx * 0.07}
-                className={`relative flex items-center pl-12 md:pl-0 ${
-                  isLeft ? "md:justify-start" : "md:justify-end"
-                }`}
-              >
-                <span className="absolute left-[11px] h-3 w-3 rounded-full border-2 border-[#ff2a54] bg-[#030305] shadow-[0_0_12px_#ff2a54] md:left-1/2 md:-translate-x-1/2" />
-                <SpotlightCard
-                  className={`w-full p-6 md:w-[calc(50%-2rem)] ${
-                    isLeft ? "md:mr-auto" : "md:ml-auto"
+                className={`relative flex items-center pl-10 sm:pl-12 md:pl-0 ${isLeft ? "md:justify-start" : "md:justify-end"
                   }`}
+              >
+                <span className="absolute left-4 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[#ff2a54] bg-[#030305] shadow-[0_0_12px_#ff2a54] md:left-1/2" />
+                <SpotlightCard
+                  className={`w-full p-5 sm:p-6 md:w-[calc(50%-2rem)] ${isLeft ? "md:mr-auto" : "md:ml-auto"
+                    }`}
                 >
                   <span className="block text-xs font-bold tracking-widest text-[#ff4d70] uppercase">
                     {item.date}
@@ -294,8 +304,8 @@ export default async function Home() {
       </section>
 
       {/* Featured Members Showcase Preview */}
-      <section className="mx-auto max-w-7xl px-6 md:px-8">
-        <AnimatedContent className="mb-10 text-center">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 md:px-8">
+        <AnimatedContent className="mb-8 text-center sm:mb-10">
           <span className="section-tag">LINEUP BAND</span>
           <h2 className="text-gradient mt-2 font-display text-3xl font-bold sm:text-4xl">
             Anggota The Wariso
@@ -305,43 +315,59 @@ export default async function Home() {
           </p>
         </AnimatedContent>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {displayMembers.map((member, idx) => (
-            <AnimatedContent key={member.id} delay={idx * 0.06}>
-              <Link href={`/members/${member.id}`} className="group block">
-                <SpotlightCard className="overflow-hidden hover:-translate-y-1.5">
-                  <div className="relative aspect-[3/4] overflow-hidden">
-                    <img
-                      src={member.photo_url || "/images/wariso.jpeg"}
-                      alt={member.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/20 to-transparent" />
-                    <div className="absolute right-0 bottom-0 left-0 p-4">
-                      <h4 className="font-display text-lg font-bold text-white transition-colors group-hover:text-[#ff4d70]">
-                        {member.name}
-                      </h4>
-                      <span className="text-xs font-medium text-zinc-300">
-                        {member.role}
-                      </span>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          {displayMembers.map((member, idx) => {
+            const isLastOdd =
+              displayMembers.length % 2 === 1 &&
+              idx === displayMembers.length - 1;
+            return (
+              <AnimatedContent
+                key={member.id}
+                delay={idx * 0.06}
+                className={isLastOdd ? "col-span-2 sm:col-span-1" : ""}
+              >
+                <Link href={`/members/${member.id}`} className="group block">
+                  <SpotlightCard className="overflow-hidden hover:-translate-y-1.5">
+                    <div
+                      className={`relative overflow-hidden ${isLastOdd ? "aspect-[16/10] sm:aspect-[3/4]" : "aspect-[3/4]"
+                        }`}
+                    >
+                      <img
+                        src={member.photo_url || "/images/wariso.jpeg"}
+                        alt={member.name}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-108"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/20 to-transparent" />
+                      <div className="absolute right-0 bottom-0 left-0 p-3.5 sm:p-4">
+                        <h4 className="font-display text-base font-bold text-white transition-colors group-hover:text-[#ff4d70] sm:text-lg">
+                          {member.name}
+                        </h4>
+                        <span className="text-xs font-medium text-zinc-300">
+                          {member.role}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </SpotlightCard>
-              </Link>
-            </AnimatedContent>
-          ))}
+                  </SpotlightCard>
+                </Link>
+              </AnimatedContent>
+            );
+          })}
         </div>
 
         <div className="mt-8 text-center">
-          <InteractiveHoverButton href="/members" variant="secondary">
+          <InteractiveHoverButton
+            href="/members"
+            variant="secondary"
+            className="px-6 py-3 text-xs sm:px-7 sm:py-3.5 sm:text-sm"
+          >
             Lihat Semua Profil Member
           </InteractiveHoverButton>
         </div>
       </section>
 
       {/* Portal Navigation — Accordion Gallery */}
-      <section className="mx-auto max-w-7xl px-6 md:px-8">
-        <AnimatedContent className="mb-10 text-center">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 md:px-8">
+        <AnimatedContent className="mb-8 text-center sm:mb-10">
           <span className="section-tag">NAVIGATION</span>
           <h2 className="text-gradient mt-2 font-display text-3xl font-bold sm:text-4xl">
             Jelajahi Portal
