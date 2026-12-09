@@ -1,6 +1,12 @@
 import { query } from "@/lib/db";
 import Link from "next/link";
-import "./page.css";
+import { ArrowRight, Flame, Music2 } from "lucide-react";
+import RotatingText from "./components/ui/RotatingText";
+import AnimatedContent from "./components/ui/AnimatedContent";
+import AccordionGallery from "./components/ui/AccordionGallery";
+import TiltedCard from "./components/ui/TiltedCard";
+import InteractiveHoverButton from "./components/ui/InteractiveHoverButton";
+import { SpotlightCard } from "./components/ui/MagicEffects";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +18,70 @@ const fallbackMembers = [
   { id: 5, name: "Lail", role: "Bassist", photo_url: "/images/lail.jpeg" },
 ];
 
+const marqueeImages = [
+  { src: "/images/aziz.jpeg", alt: "Aziz" },
+  { src: "/images/fahri.jpeg", alt: "Fahri" },
+  { src: "/images/galang.jpeg", alt: "Galang" },
+  { src: "/images/haniin.jpeg", alt: "Haniin" },
+  { src: "/images/lail.jpeg", alt: "Lail" },
+  { src: "/images/mpp_fest.jpeg", alt: "MPP Fest" },
+  { src: "/images/rehearsal.jpeg", alt: "Rehearsal" },
+];
+
+const timelineItems = [
+  {
+    date: "Awal 2024",
+    title: "Awal Terbentuk",
+    description:
+      "Berawal dari ruang musik sekolah dan keinginan bersama untuk berkarya, formasi utama The Wariso resmi berdiri.",
+  },
+  {
+    date: "Oktober 2024",
+    title: "Panggung Pertama di MPP Fest",
+    description:
+      "Penampilan panggung perdana yang membakar semangat penonton dan menjadi titik awal perjalanan panggung band.",
+  },
+  {
+    date: "November 2024",
+    title: "Simphony Pentas Seni",
+    description:
+      "Mengisi malam penutup pentas seni tahunan dengan aransemen lagu Rock & Pop spesial.",
+  },
+  {
+    date: "Februari 2025",
+    title: "Student Art Fest (SAF 2025)",
+    description:
+      "Membawa nama sekolah di ajang festival seni antar sekolah terbesar awal tahun.",
+  },
+];
+
+const portalItems = [
+  {
+    href: "/events",
+    tag: "STAGES",
+    title: "Stages & Events",
+    description: "Rekam jejak aksi panggung, venue, dan euforia penonton dari festival ke festival.",
+    cta: "Lihat Jadwal & Arsip",
+    image: "/images/mpp_fest.jpeg",
+  },
+  {
+    href: "/members",
+    tag: "LINEUP",
+    title: "The Members",
+    description: "Mengenal lebih dekat formasi, peran instrumen, dan cerita musisi di balik The Wariso.",
+    cta: "Kenali Personil",
+    image: "/images/haniin.jpeg",
+  },
+  {
+    href: "/gallery",
+    tag: "ARCHIVE",
+    title: "Exclusive Gallery",
+    description: "Momen tak terduga, dari ruang latihan studio hingga sorot lampu panggung.",
+    cta: "Buka Galeri",
+    image: "/images/rehearsal.jpeg",
+  },
+];
+
 export default async function Home() {
   let members = [];
   try {
@@ -21,219 +91,269 @@ export default async function Home() {
   }
 
   const displayMembers = members.length > 0 ? members : fallbackMembers;
+
   return (
-    <div className="home-container">
+    <div className="space-y-24 pb-24">
       {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <div className="hero-badge">
-            <span className="badge-dot"></span> High School Band
-          </div>
-          <h1 className="hero-title">
-            <span className="text-gradient">Welcome to</span><br />
-            <span className="text-gradient-primary">The Wariso</span>
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-12 md:grid-cols-12 md:gap-12 md:px-8 md:pt-20">
+        <AnimatedContent className="space-y-6 md:col-span-6" yOffset={24}>
+          <h1 className="font-display text-3xl leading-[1.08] font-bold tracking-[-0.03em] uppercase sm:text-4xl lg:text-[2.65rem] xl:text-[3.05rem]">
+            <span className="text-gradient block sm:whitespace-nowrap">
+              WELCOME TO
+            </span>
+            <span className="text-gradient-primary block drop-shadow-[0_0_24px_rgba(255,42,84,0.3)] sm:whitespace-nowrap">
+              THE WARISO
+            </span>
           </h1>
-          <p className="hero-subtitle">
+
+          {/* RotatingText Sub-heading */}
+          <div className="flex flex-wrap items-center gap-2.5 text-lg font-medium text-zinc-200 sm:text-xl">
+            <span className="text-zinc-400">Merajut energi lewat</span>
+            <RotatingText
+              texts={[
+                "Energetic Rock",
+                "Soulful Pop",
+                "Live Anthems",
+                "Stage Stories",
+              ]}
+              rotationInterval={2600}
+              pillClassName="rounded-xl border border-[#ff2a54]/45 bg-[#ff2a54]/15 px-3.5 py-1 font-display font-bold text-[#ff8fa3] shadow-[0_0_20px_rgba(255,42,84,0.2)]"
+            />
+          </div>
+
+          <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
             Lebih dari sekadar harmoni, kami merajut emosi dan cerita melalui setiap nada. Rasakan panggung dan energi musik tak terlupakan bersama kami.
           </p>
-          <div className="hero-buttons">
-            <Link href="/events" className="btn-primary">
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <InteractiveHoverButton href="/events" variant="primary">
               Live Performances
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '8px' }}><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </Link>
-            <Link href="/gallery" className="btn-secondary">
+            </InteractiveHoverButton>
+            <InteractiveHoverButton href="/gallery" variant="secondary">
               Explore Gallery
-            </Link>
+            </InteractiveHoverButton>
           </div>
-        </div>
+        </AnimatedContent>
 
-        <div className="hero-visual">
-          <div className="hero-image-wrapper">
-            <img src="/images/wariso.jpeg" alt="The Wariso Performance" className="hero-image" />
-            <div className="hero-image-glare"></div>
+        {/* Hero Visual (ReactBits TiltedCard + Glassmorphic floating cards) */}
+        <AnimatedContent delay={0.12} className="relative md:col-span-6" yOffset={28}>
+          <TiltedCard rotateAmplitude={12} scaleOnHover={1.03}>
+            <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0b0b10] shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
+              <img
+                src="/images/wariso.jpeg"
+                alt="The Wariso Performance"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </TiltedCard>
+
+          {/* Floating Stat Card 1 (Top Right) */}
+          <div className="animate-float-slow pointer-events-none absolute top-6 -right-3 z-20 flex items-center gap-3.5 rounded-2xl border border-white/12 bg-black/45 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:-right-6">
+            <Music2 className="h-5 w-5 shrink-0 text-[#ff2a54]" />
+            <div>
+              <p className="font-display text-sm font-bold leading-tight text-white">
+                Est. 2024
+              </p>
+              <p className="text-xs font-medium text-[#ff4d70]">School Band</p>
+            </div>
           </div>
 
-          {/* Floating UI Elements */}
-          <div className="floating-card float-1 glass-panel">
-            <div className="float-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff2a54" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-            </div>
-            <div className="float-text">
-              <strong>Est. 2024</strong>
-              <span>School Band</span>
-            </div>
-          </div>
-
-          <div className="floating-card float-2 glass-panel">
-            <div className="float-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff2a54" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
-            </div>
-            <div className="float-text">
-              <strong>5+</strong>
-              <span>Live Shows</span>
+          {/* Floating Stat Card 2 (Lower Left) */}
+          <div className="animate-float-delayed pointer-events-none absolute bottom-10 -left-3 z-20 flex items-center gap-3.5 rounded-2xl border border-white/12 bg-black/45 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:-left-7">
+            <Flame className="h-5 w-5 shrink-0 text-[#ff2a54]" />
+            <div>
+              <p className="font-display text-sm font-bold leading-tight text-white">
+                5+
+              </p>
+              <p className="text-xs font-medium text-[#ff4d70]">Live Shows</p>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
       </section>
 
-      {/* Infinite Image Slider Section (Clickable to Gallery) */}
-      <section className="marquee-section">
-        <div className="marquee-header">
-          <span className="section-tag">SNAPSHOTTED MOMENTS</span>
-          <h2>Dokumentasi panggung & Latihan <Link href="/gallery" className="marquee-link-label">(Klik foto untuk buka galeri &rarr;)</Link></h2>
+      {/* Full-Width Infinite Image Marquee */}
+      <section className="space-y-6 overflow-hidden">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-6 sm:flex-row sm:items-end md:px-8">
+          <div>
+            <span className="section-tag">SNAPSHOTTED MOMENTS</span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Dokumentasi Panggung &amp; Latihan
+            </h2>
+          </div>
+          <Link
+            href="/gallery"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-[#ff4d70]"
+          >
+            Klik foto untuk buka galeri
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
-        <div className="marquee-container">
-          <div className="marquee-content">
-            <Link href="/gallery"><img src="/images/aziz.jpeg" alt="Aziz" /></Link>
-            <Link href="/gallery"><img src="/images/fahri.jpeg" alt="Fahri" /></Link>
-            <Link href="/gallery"><img src="/images/galang.jpeg" alt="Galang" /></Link>
-            <Link href="/gallery"><img src="/images/haniin.jpeg" alt="Haniin" /></Link>
-            <Link href="/gallery"><img src="/images/lail.jpeg" alt="Lail" /></Link>
-            <Link href="/gallery"><img src="/images/mpp_fest.jpeg" alt="MPP Fest" /></Link>
-            <Link href="/gallery"><img src="/images/rehearsal.jpeg" alt="Rehearsal" /></Link>
 
-            {/* Duplicate for seamless infinite loop */}
-            <Link href="/gallery"><img src="/images/aziz.jpeg" alt="Aziz" /></Link>
-            <Link href="/gallery"><img src="/images/fahri.jpeg" alt="Fahri" /></Link>
-            <Link href="/gallery"><img src="/images/galang.jpeg" alt="Galang" /></Link>
-            <Link href="/gallery"><img src="/images/haniin.jpeg" alt="Haniin" /></Link>
-            <Link href="/gallery"><img src="/images/lail.jpeg" alt="Lail" /></Link>
-            <Link href="/gallery"><img src="/images/mpp_fest.jpeg" alt="MPP Fest" /></Link>
-            <Link href="/gallery"><img src="/images/rehearsal.jpeg" alt="Rehearsal" /></Link>
+        <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-white/[0.015] py-5">
+          <div className="animate-marquee gap-4 px-2">
+            {[...marqueeImages, ...marqueeImages].map((img, i) => (
+              <Link
+                key={`${img.alt}-${i}`}
+                href="/gallery"
+                className="group relative block h-44 w-64 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:h-52 sm:w-76"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="h-full w-full object-cover grayscale brightness-75 transition-all duration-500 group-hover:scale-108 group-hover:grayscale-0 group-hover:brightness-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-0" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Band Profile & Story Section */}
-      <section className="story-section">
-        <div className="story-grid">
-          <div className="story-card glass-panel">
-            <span className="story-number">01</span>
-            <h3>Siapa The Wariso?</h3>
-            <p>Berawal dari ruang musik sekolah dan keinginan mengabadikan momen bersama, The Wariso tumbuh menjadi wadah ekspresi bermusik kami.</p>
-          </div>
-          <div className="story-card glass-panel">
-            <span className="story-number">02</span>
-            <h3>Genre & Karakter</h3>
-            <p>Kombinasi energi Energetic Rock, Pop, dan balada emosional yang siap membakar panggung pensi maupun festival lokal.</p>
-          </div>
-          <div className="story-card glass-panel">
-            <span className="story-number">03</span>
-            <h3>Misi & Visi</h3>
-            <p>Mengabadikan setiap momen kebersamaan lewat lagu, aksi panggung, dan memori dokumentasi yang tak lekang oleh waktu.</p>
-          </div>
+      <section className="mx-auto max-w-7xl px-6 md:px-8">
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              num: "01",
+              title: "Siapa The Wariso?",
+              desc: "Berawal dari ruang musik sekolah dan keinginan mengabadikan momen bersama, The Wariso tumbuh menjadi wadah ekspresi bermusik kami.",
+            },
+            {
+              num: "02",
+              title: "Genre & Karakter",
+              desc: "Kombinasi energi Energetic Rock, Pop, dan balada emosional yang siap membakar panggung pensi maupun festival lokal.",
+            },
+            {
+              num: "03",
+              title: "Misi & Visi",
+              desc: "Mengabadikan setiap momen kebersamaan lewat lagu, aksi panggung, dan memori dokumentasi yang tak lekang oleh waktu.",
+            },
+          ].map((card, i) => (
+            <AnimatedContent key={card.num} delay={i * 0.08}>
+              <SpotlightCard className="h-full p-7">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="font-display text-xl font-bold text-white">
+                    {card.title}
+                  </h3>
+                  <span className="font-display text-4xl font-extrabold tracking-tight text-[#ff2a54]/30">
+                    {card.num}
+                  </span>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                  {card.desc}
+                </p>
+              </SpotlightCard>
+            </AnimatedContent>
+          ))}
         </div>
       </section>
 
       {/* Band Milestone & Journey Timeline */}
-      <section className="timeline-section">
-        <div className="section-header">
+      <section className="mx-auto max-w-5xl px-6 md:px-8">
+        <AnimatedContent className="mb-12 text-center">
           <span className="section-tag">OUR JOURNEY</span>
-          <h2 className="text-gradient">Linimasa & Milestones</h2>
-          <p>Langkah demi langkah perjalanan The Wariso dari ruang latihan hingga panggung festival.</p>
-        </div>
+          <h2 className="text-gradient mt-2 font-display text-3xl font-bold sm:text-4xl">
+            Linimasa &amp; Milestones
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+            Langkah demi langkah perjalanan The Wariso dari ruang latihan hingga panggung festival.
+          </p>
+        </AnimatedContent>
 
-        <div className="timeline-container">
-          <div className="timeline-line"></div>
-
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content glass-panel">
-              <span className="timeline-date">Awal 2024</span>
-              <h3>Awal Terbentuk</h3>
-              <p>Berawal dari ruang musik sekolah dan keinginan bersama untuk berkarya, formasi utama The Wariso resmi berdiri.</p>
-            </div>
-          </div>
-
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content glass-panel">
-              <span className="timeline-date">Oktober 2024</span>
-              <h3>Panggung Pertama di MPP Fest</h3>
-              <p>Penampilan panggung perdana yang membakar semangat penonton dan menjadi titik awal perjalanan panggung band.</p>
-            </div>
-          </div>
-
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content glass-panel">
-              <span className="timeline-date">November 2024</span>
-              <h3>Simphony Pentas Seni</h3>
-              <p>Mengisi malam penutup pentas seni tahunan dengan aransemen lagu Rock & Pop spesial.</p>
-            </div>
-          </div>
-
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content glass-panel">
-              <span className="timeline-date">Februari 2025</span>
-              <h3>Student Art Fest (SAF 2025)</h3>
-              <p>Membawa nama sekolah di ajang festival seni antar sekolah terbesar awal tahun.</p>
-            </div>
-          </div>
+        <div className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-gradient-to-b before:from-[#ff2a54] before:via-[#ff2a54]/40 before:to-transparent md:before:left-1/2">
+          {timelineItems.map((item, idx) => {
+            const isLeft = idx % 2 === 0;
+            return (
+              <AnimatedContent
+                key={item.title}
+                delay={idx * 0.07}
+                className={`relative flex items-center pl-12 md:pl-0 ${
+                  isLeft ? "md:justify-start" : "md:justify-end"
+                }`}
+              >
+                <span className="absolute left-[11px] h-3 w-3 rounded-full border-2 border-[#ff2a54] bg-[#030305] shadow-[0_0_12px_#ff2a54] md:left-1/2 md:-translate-x-1/2" />
+                <SpotlightCard
+                  className={`w-full p-6 md:w-[calc(50%-2rem)] ${
+                    isLeft ? "md:mr-auto" : "md:ml-auto"
+                  }`}
+                >
+                  <span className="block text-xs font-bold tracking-widest text-[#ff4d70] uppercase">
+                    {item.date}
+                  </span>
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                    {item.description}
+                  </p>
+                </SpotlightCard>
+              </AnimatedContent>
+            );
+          })}
         </div>
       </section>
 
       {/* Featured Members Showcase Preview */}
-      <section className="preview-members-section">
-        <div className="section-header">
+      <section className="mx-auto max-w-7xl px-6 md:px-8">
+        <AnimatedContent className="mb-10 text-center">
           <span className="section-tag">LINEUP BAND</span>
-          <h2 className="text-gradient">Anggota The Wariso</h2>
-          <p>Klik member untuk melihat biodata dan peran mereka dalam band.</p>
-        </div>
+          <h2 className="text-gradient mt-2 font-display text-3xl font-bold sm:text-4xl">
+            Anggota The Wariso
+          </h2>
+          <p className="mt-2 text-sm text-zinc-400 sm:text-base">
+            Klik member untuk melihat biodata dan peran mereka dalam band.
+          </p>
+        </AnimatedContent>
 
-        <div className="members-quick-grid">
-          {displayMembers.map((member) => (
-            <Link key={member.id} href={`/members/${member.id}`} className="member-quick-card glass-panel">
-              <img src={member.photo_url || "/images/wariso.jpeg"} alt={member.name} />
-              <div className="member-quick-info">
-                <h4>{member.name}</h4>
-                <span>{member.role}</span>
-              </div>
-            </Link>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {displayMembers.map((member, idx) => (
+            <AnimatedContent key={member.id} delay={idx * 0.06}>
+              <Link href={`/members/${member.id}`} className="group block">
+                <SpotlightCard className="overflow-hidden hover:-translate-y-1.5">
+                  <div className="relative aspect-[3/4] overflow-hidden">
+                    <img
+                      src={member.photo_url || "/images/wariso.jpeg"}
+                      alt={member.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/20 to-transparent" />
+                    <div className="absolute right-0 bottom-0 left-0 p-4">
+                      <h4 className="font-display text-lg font-bold text-white transition-colors group-hover:text-[#ff4d70]">
+                        {member.name}
+                      </h4>
+                      <span className="text-xs font-medium text-zinc-300">
+                        {member.role}
+                      </span>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </Link>
+            </AnimatedContent>
           ))}
         </div>
 
-        <div className="text-center" style={{ marginTop: '2rem' }}>
-          <Link href="/members" className="btn-secondary">Lihat Semua Profil Member &rarr;</Link>
+        <div className="mt-8 text-center">
+          <InteractiveHoverButton href="/members" variant="secondary">
+            Lihat Semua Profil Member
+          </InteractiveHoverButton>
         </div>
       </section>
 
-      {/* Interactive Features Preview */}
-      <section className="preview-section">
-        <div className="section-header">
+      {/* Portal Navigation — Accordion Gallery */}
+      <section className="mx-auto max-w-7xl px-6 md:px-8">
+        <AnimatedContent className="mb-10 text-center">
           <span className="section-tag">NAVIGATION</span>
-          <h2 className="text-gradient">Jelajahi Portal</h2>
-        </div>
+          <h2 className="text-gradient mt-2 font-display text-3xl font-bold sm:text-4xl">
+            Jelajahi Portal
+          </h2>
+          <p className="mt-2 text-sm text-zinc-400 sm:text-base">
+            Arahkan kursor atau klik panel untuk menjelajahi setiap sisi The Wariso.
+          </p>
+        </AnimatedContent>
 
-        <div className="preview-grid">
-          <Link href="/events" className="preview-card glass-panel group">
-            <div className="preview-card-bg" style={{ backgroundImage: "url('/images/mpp_fest.jpeg')" }}></div>
-            <div className="preview-card-content">
-              <h3>Stages & Events</h3>
-              <p>Rekam jejak aksi panggung dan euforia penonton.</p>
-              <span className="preview-link">Lihat Jadwal &rarr;</span>
-            </div>
-          </Link>
-
-          <Link href="/members" className="preview-card glass-panel group">
-            <div className="preview-card-bg" style={{ backgroundImage: "url('/images/haniin.jpeg')" }}></div>
-            <div className="preview-card-content">
-              <h3>The Members</h3>
-              <p>Mengenal lebih dekat formasi dan musisi di balik The Wariso.</p>
-              <span className="preview-link">Kenali Kami &rarr;</span>
-            </div>
-          </Link>
-
-          <Link href="/gallery" className="preview-card glass-panel group">
-            <div className="preview-card-bg" style={{ backgroundImage: "url('/images/rehearsal.jpeg')" }}></div>
-            <div className="preview-card-content">
-              <h3>Exclusive Gallery</h3>
-              <p>Momen tak terduga, dari studio latihan hingga sorot lampu panggung.</p>
-              <span className="preview-link">Buka Galeri &rarr;</span>
-            </div>
-          </Link>
-        </div>
+        <AnimatedContent delay={0.08}>
+          <AccordionGallery items={portalItems} />
+        </AnimatedContent>
       </section>
     </div>
   );

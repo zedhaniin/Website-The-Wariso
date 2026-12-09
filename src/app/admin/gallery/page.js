@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { addGalleryPhoto } from "@/app/actions/admin";
 import ImageUploadDropzone from "../ImageUploadDropzone";
-import "../admin.css";
 
 export default function AdminGalleryPage() {
   return (
@@ -18,14 +17,14 @@ export default function AdminGalleryPage() {
             label="Foto Galeri"
             folder="the-wariso/gallery"
           />
-          
+
           <div className="form-group">
             <label htmlFor="caption">Caption Foto (Opsional)</label>
             <input type="text" id="caption" name="caption" className="login-input" placeholder="Misal: Latihan perdana di studio baru" />
           </div>
 
           <button type="submit" className="btn-primary admin-btn">Tambahkan ke Galeri</button>
-          
+
           <div style={{ marginTop: "1rem", textAlign: "center" }}>
             <Link href="/admin" style={{ color: "var(--color-primary)" }}>&larr; Kembali ke Dashboard</Link>
           </div>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { addEvent } from "@/app/actions/admin";
 import ImageUploadDropzone from "../ImageUploadDropzone";
-import "../admin.css";
 
 export default function AdminEventsPage() {
   return (
@@ -17,7 +16,7 @@ export default function AdminEventsPage() {
             <label htmlFor="title">Nama Event</label>
             <input type="text" id="title" name="title" required className="login-input" placeholder="Misal: Pensi SMA 2025" />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="date">Tanggal</label>
             <input type="date" id="date" name="date" required className="login-input" />
@@ -40,7 +39,7 @@ export default function AdminEventsPage() {
           </div>
 
           <button type="submit" className="btn-primary admin-btn">Simpan Event</button>
-          
+
           <div style={{ marginTop: "1rem", textAlign: "center" }}>
             <Link href="/admin" style={{ color: "var(--color-primary)" }}>&larr; Kembali ke Dashboard</Link>
           </div>

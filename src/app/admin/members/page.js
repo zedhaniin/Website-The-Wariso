@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { addMember } from "@/app/actions/admin";
 import ImageUploadDropzone from "../ImageUploadDropzone";
-import "../admin.css";
 
 export default function AdminMembersPage() {
   return (
@@ -17,7 +16,7 @@ export default function AdminMembersPage() {
             <label htmlFor="name">Nama Member</label>
             <input type="text" id="name" name="name" required className="login-input" />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="role">Peran / Posisi</label>
             <input type="text" id="role" name="role" required className="login-input" placeholder="Misal: Vocalist, Drummer" />
@@ -40,7 +39,7 @@ export default function AdminMembersPage() {
           </div>
 
           <button type="submit" className="btn-primary admin-btn">Simpan Member</button>
-          
+
           <div style={{ marginTop: "1rem", textAlign: "center" }}>
             <Link href="/admin" style={{ color: "var(--color-primary)" }}>&larr; Kembali ke Dashboard</Link>
           </div>

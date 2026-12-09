@@ -2,7 +2,7 @@ import { Outfit, Syne } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import AmbientWaves from "./components/AmbientWaves";
+import FluxLines from "./components/FluxLines";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
@@ -14,11 +14,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${syne.variable}`}>
-      <body>
-        <AmbientWaves />
+    <html lang="id" className={`${outfit.variable} ${syne.variable}`}>
+      <body className="min-h-screen bg-[#030305] text-zinc-400 antialiased">
+        <FluxLines />
         <Navbar />
-        <main>{children}</main>
+        <main className="relative z-0 min-h-[calc(100vh-76px)]">{children}</main>
         <Footer />
       </body>
     </html>

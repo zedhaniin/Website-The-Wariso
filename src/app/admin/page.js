@@ -1,6 +1,5 @@
 import { query } from "@/lib/db";
 import AdminDashboardClient from "./AdminDashboardClient";
-import "./admin.css";
 
 export const dynamic = "force-dynamic";
 

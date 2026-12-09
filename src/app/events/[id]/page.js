@@ -1,11 +1,16 @@
-import { queryOne } from "@/lib/db";
+import { query, queryOne } from "@/lib/db";
 import Link from "next/link";
-import "./event-detail.css";
+import { ArrowLeft } from "lucide-react";
+import BlurFade from "../../components/ui/BlurFade";
+import { SpotlightCard } from "../../components/ui/MagicEffects";
+import EventDocsGrid from "./EventDocsGrid";
+import LineupAccordion from "./LineupAccordion";
 
 export const dynamic = "force-dynamic";
 
 const fallbackEventsData = {
   "1": {
+    id: 1,
     title: "Simphony Pentas Seni",
     date: "2024-12-19",
     location: "AUDITORIUM SERBAGUNA",
@@ -20,6 +25,7 @@ const fallbackEventsData = {
     ],
   },
   "2": {
+    id: 2,
     title: "MPP Fest 2024",
     date: "2025-01-17",
     location: "PANGGUNG UTAMA SMA",
@@ -34,6 +40,7 @@ const fallbackEventsData = {
     ],
   },
   "3": {
+    id: 3,
     title: "SAF 2025 (Student Act Festival)",
     date: "2025-08-15",
     location: "SMK Negeri 1 Purwokerto",
@@ -49,89 +56,143 @@ const fallbackEventsData = {
   },
 };
 
+const fallbackMembers = [
+  { id: 1, name: "Aziz", role: "Vocalist", photo_url: "/images/aziz.jpeg" },
+  { id: 2, name: "Fahri", role: "Guitarist", photo_url: "/images/fahri.jpeg" },
+  { id: 3, name: "Galang", role: "Drummer", photo_url: "/images/galang.jpeg" },
+  { id: 4, name: "Haniin", role: "Keyboardist", photo_url: "/images/haniin.jpeg" },
+  { id: 5, name: "Lail", role: "Bassist", photo_url: "/images/lail.jpeg" },
+];
+
 export default async function EventDetailPage({ params }) {
   const { id } = await params;
   const numericId = parseInt(id, 10);
 
   let dbEvent = null;
-  if (!Number.isNaN(numericId)) {
-    try {
+  let members = [];
+
+  try {
+    if (!Number.isNaN(numericId)) {
       dbEvent = await queryOne("SELECT * FROM `Event` WHERE `id` = ?", [numericId]);
-    } catch (e) {
-      console.error("TiDB fetch event detail failed:", e);
     }
+    members = await query(
+      "SELECT `id`, `name`, `role`, `photo_url` FROM `Member` ORDER BY `id` ASC"
+    );
+  } catch (e) {
+    console.error("TiDB fetch event detail failed:", e);
   }
 
   const fallback = fallbackEventsData[id] || fallbackEventsData["1"];
   const event = dbEvent || fallback;
+  const displayMembers = members.length > 0 ? members : fallbackMembers;
 
   const formattedDate = event.date
-    ? new Date(event.date).toLocaleDateString("id-ID", {
+    ? new Date(event.date)
+      .toLocaleDateString("id-ID", {
         day: "numeric",
         month: "long",
         year: "numeric",
       })
+      .toUpperCase()
     : "";
 
   const coverPhoto = event.cover_photo_url || "/images/mpp_fest.jpeg";
-  const documentation =
-    fallbackEventsData[id]?.documentation || [coverPhoto];
+  const documentation = fallbackEventsData[id]?.documentation || [coverPhoto];
+  const stageNum = !Number.isNaN(numericId)
+    ? String(numericId).padStart(2, "0")
+    : "01";
 
   return (
-    <div className="event-detail-container">
-      <div className="event-nav-bar">
-        <Link href="/events" className="sleek-back-btn">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
+    <div className="mx-auto max-w-6xl px-6 pt-10 pb-24 md:px-8">
+      {/* Back Button */}
+      <div className="mb-8">
+        <Link
+          href="/events"
+          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/10"
+        >
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Kembali ke Events
         </Link>
       </div>
 
-      <div className="event-detail-header">
-        <span className="section-tag">EVENT ARCHIVE</span>
-        <h1 className="event-detail-title text-gradient">{event.title}</h1>
-        <div className="event-detail-meta">
-          <span>{formattedDate}</span>
-          <span className="meta-divider">•</span>
-          <span>{event.location}</span>
-        </div>
-      </div>
-
-      <div className="event-detail-cover glass-panel">
-        <img src={coverPhoto} alt={event.title} />
-      </div>
-
-      <div className="event-detail-body glass-panel">
-        <h2>Tentang Event Ini</h2>
-        <p>{event.description}</p>
-      </div>
-
-      <div className="event-docs-section">
-        <span
-          className="section-tag"
-          style={{ display: "block", textAlign: "center" }}
-        >
-          GALLERY
-        </span>
-        <h2>Foto Dokumentasi Event</h2>
-        <div className="event-docs-grid">
-          {documentation.map((photoUrl, index) => (
-            <div key={index} className="event-doc-card glass-panel">
-              <img src={photoUrl} alt={`Dokumentasi ${index + 1}`} />
+      {/* Main Split Stage Card (matching /events theme) */}
+      <BlurFade yOffset={16}>
+        <SpotlightCard className="overflow-hidden">
+          <div className="grid md:grid-cols-12">
+            {/* Full-bleed Primary Stage Photo */}
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#07070b] md:col-span-6 md:aspect-auto md:min-h-[380px]">
+              <img
+                src={coverPhoto}
+                alt={event.title}
+                className="h-full w-full object-cover"
+              />
             </div>
-          ))}
+
+            {/* Stage Title, Date, Location & About Event */}
+            <div className="flex flex-col justify-center space-y-5 p-7 sm:p-10 md:col-span-6">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider text-[#ff4d70] uppercase">
+                    <span>{formattedDate}</span>
+                    <span className="text-zinc-500">•</span>
+                    <span>{event.location}</span>
+                  </div>
+                </div>
+                <span className="font-display text-4xl font-extrabold tracking-tight text-white/15">
+                  {stageNum}
+                </span>
+              </div>
+
+              <h1 className="text-gradient font-display text-3xl font-extrabold sm:text-4xl">
+                {event.title}
+              </h1>
+
+              <div className="border-t border-white/10 pt-5">
+                <h2 className="font-display text-sm font-bold tracking-wider text-zinc-300 uppercase">
+                  Tentang Event Ini
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                  {event.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        </SpotlightCard>
+      </BlurFade>
+
+      {/* Event Documentation Photos */}
+      <BlurFade delay={0.08} yOffset={16} className="mt-16 space-y-6">
+        <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <span className="section-tag">DOCUMENTATION</span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Foto Dokumentasi Event
+            </h2>
+          </div>
+          <p className="text-xs text-zinc-400 sm:text-sm">
+            Klik foto untuk melihat ukuran penuh
+          </p>
         </div>
-      </div>
+
+        <EventDocsGrid photos={documentation} eventTitle={event.title} />
+      </BlurFade>
+
+      {/* Final Section: Stage Lineup Accordion Gallery */}
+      <BlurFade delay={0.14} yOffset={16} className="mt-16 space-y-6">
+        <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <span className="section-tag">STAGE LINEUP</span>
+            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+              Formasi Panggung
+            </h2>
+          </div>
+          <p className="text-xs text-zinc-400 sm:text-sm">
+            Arahkan kursor atau ketuk panel untuk melihat nama &amp; posisi saat pentas
+          </p>
+        </div>
+
+        <LineupAccordion members={displayMembers} />
+      </BlurFade>
     </div>
   );
 }

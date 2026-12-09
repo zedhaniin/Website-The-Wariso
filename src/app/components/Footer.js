@@ -1,57 +1,123 @@
 import Link from "next/link";
-import "./Footer.css";
+import { Mail } from "lucide-react";
+import { InstagramIcon, WhatsAppIcon } from "./ui/BrandIcons";
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-container">
+    <footer className="relative z-10 border-t border-white/10 bg-[#040407]/85 backdrop-blur-xl">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3 md:px-8">
         {/* Brand & Slogan */}
-        <div className="footer-brand">
-          <Link href="/" className="footer-logo">
-            THE<span>WARISO</span>
+        <div className="space-y-4">
+          <Link
+            href="/"
+            className="inline-block font-display text-2xl font-extrabold tracking-tight text-white uppercase"
+          >
+            THE<span className="ml-1 text-[#ff2a54]">WARISO</span>
           </Link>
-          <p className="footer-slogan">
+          <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
             Lebih dari sekadar harmoni, kami merajut emosi dan cerita melalui setiap nada. High School Band.
           </p>
-          <div className="footer-socials">
-            <a href="https://www.instagram.com/thewariso_?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer-social-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <div className="flex items-center gap-3 pt-1">
+            <a
+              href="https://www.instagram.com/thewariso_?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:-translate-y-0.5 hover:border-[#ff2a54] hover:bg-[#ff2a54] hover:text-white"
+            >
+              <InstagramIcon className="h-4 w-4" />
             </a>
-            <a href="mailto:thewarisoband@gmail.com" aria-label="Email" className="footer-social-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <a
+              href="mailto:thewarisoband@gmail.com"
+              aria-label="Email"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:-translate-y-0.5 hover:border-[#ff2a54] hover:bg-[#ff2a54] hover:text-white"
+            >
+              <Mail className="h-4 w-4" />
             </a>
-            <a href="https://wa.me/62895385054592" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="footer-social-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <a
+              href="https://wa.me/62895385054592"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:-translate-y-0.5 hover:border-[#ff2a54] hover:bg-[#ff2a54] hover:text-white"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
             </a>
           </div>
         </div>
 
         {/* Quick Nav */}
-        <div className="footer-col">
-          <h4 className="footer-col-title">Navigasi</h4>
-          <ul className="footer-links">
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/events">Events</Link></li>
-            <li><Link href="/members">Members</Link></li>
-            <li><Link href="/gallery">Gallery</Link></li>
+        <div className="space-y-4">
+          <h4 className="text-xs font-bold tracking-[0.2em] text-white uppercase">
+            Navigasi
+          </h4>
+          <ul className="space-y-2.5 text-sm text-zinc-400">
+            <li>
+              <Link href="/" className="transition hover:text-[#ff4d70]">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/events" className="transition hover:text-[#ff4d70]">
+                Events
+              </Link>
+            </li>
+            <li>
+              <Link href="/members" className="transition hover:text-[#ff4d70]">
+                Members
+              </Link>
+            </li>
+            <li>
+              <Link href="/gallery" className="transition hover:text-[#ff4d70]">
+                Gallery
+              </Link>
+            </li>
           </ul>
         </div>
 
         {/* Contact Info */}
-        <div className="footer-col">
-          <h4 className="footer-col-title">Hubungi Kami</h4>
-          <div className="footer-contact-info">
-            <p><strong>Email:</strong> <a href="mailto:thewarisoband@gmail.com" className="footer-contact-link">thewarisoband@gmail.com</a></p>
-            <p><strong>Instagram:</strong> <a href="https://www.instagram.com/thewariso_?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="footer-contact-link">@thewariso_</a></p>
-            <p><strong>WhatsApp:</strong> <a href="https://wa.me/62895385054592" target="_blank" rel="noopener noreferrer" className="footer-contact-link">+62 895-3850-54592</a></p>
+        <div className="space-y-4">
+          <h4 className="text-xs font-bold tracking-[0.2em] text-white uppercase">
+            Hubungi Kami
+          </h4>
+          <div className="space-y-2.5 text-sm text-zinc-400">
+            <p>
+              <span className="font-semibold text-white">Email:</span>{" "}
+              <a
+                href="mailto:thewarisoband@gmail.com"
+                className="transition hover:text-[#ff4d70]"
+              >
+                thewarisoband@gmail.com
+              </a>
+            </p>
+            <p>
+              <span className="font-semibold text-white">Instagram:</span>{" "}
+              <a
+                href="https://www.instagram.com/thewariso_?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[#ff4d70]"
+              >
+                @thewariso_
+              </a>
+            </p>
+            <p>
+              <span className="font-semibold text-white">WhatsApp:</span>{" "}
+              <a
+                href="https://wa.me/62895385054592"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[#ff4d70]"
+              >
+                +62 895-3850-54592
+              </a>
+            </p>
           </div>
         </div>
       </div>
 
-      <div className="footer-bottom">
-        <div className="footer-bottom-content">
-          <p>&copy; {new Date().getFullYear()} The Wariso. All rights reserved.</p>
-        </div>
+      <div className="border-t border-white/[0.06] py-5 text-center text-xs text-zinc-500">
+        &copy; {new Date().getFullYear()} The Wariso. All rights reserved.
       </div>
     </footer>
   );

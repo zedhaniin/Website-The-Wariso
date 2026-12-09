@@ -1,5 +1,6 @@
 import { query } from "@/lib/db";
-import "./gallery.css";
+import BlurFade from "../components/ui/BlurFade";
+import Masonry from "../components/ui/Masonry";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ const mockGalleryFallback = [
   { id: 7, photo_url: "/images/mpp_fest.jpeg", caption: "Panggung MPP Fest" },
   { id: 8, photo_url: "/images/rehearsal.jpeg", caption: "Latihan Studio" },
   { id: 9, photo_url: "/images/simphony.jpeg", caption: "Pensi Simphony" },
-  { id: 10, photo_url: "/images/saf-2025.jpg", caption: "Student Art Fest 2025" }
+  { id: 10, photo_url: "/images/saf-2025.jpg", caption: "Student Art Fest 2025" },
 ];
 
 export default async function GalleryPage() {
@@ -27,25 +28,18 @@ export default async function GalleryPage() {
   const displayGallery = gallery.length > 0 ? gallery : mockGalleryFallback;
 
   return (
-    <div className="gallery-container">
-      <div className="gallery-header">
-        <span className="section-tag">MEMORIES & MOMENTS</span>
-        <h1 className="text-gradient">Dokumentasi <br />The Wariso</h1>
-        <p>Kepingan memori dari panggung dan ruang latihan.</p>
-      </div>
+    <div className="mx-auto max-w-7xl px-6 pt-12 pb-24 md:px-8">
+      <BlurFade className="mb-12 text-center" yOffset={14}>
+        <span className="section-tag">MEMORIES &amp; MOMENTS</span>
+        <h1 className="text-gradient mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+          Dokumentasi The Wariso
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+          Kepingan memori dari panggung dan ruang latihan. Klik foto untuk melihat ukuran penuh.
+        </p>
+      </BlurFade>
 
-      <div className="masonry-grid">
-        {displayGallery.map((photo) => (
-          <div key={photo.id} className="masonry-item">
-            <img src={photo.photo_url} alt={photo.caption || "Dokumentasi Wariso"} />
-            {photo.caption && (
-              <div className="masonry-overlay">
-                <span className="caption">{photo.caption}</span>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+      <Masonry items={displayGallery} />
     </div>
   );
 }
