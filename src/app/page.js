@@ -95,9 +95,9 @@ export default async function Home() {
   return (
     <div className="space-y-24 pb-24">
       {/* Hero Section */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-12 md:grid-cols-12 md:gap-12 md:px-8 md:pt-20">
-        <AnimatedContent className="space-y-6 md:col-span-6" yOffset={24}>
-          <h1 className="font-display text-3xl leading-[1.08] font-bold tracking-[-0.03em] uppercase sm:text-4xl lg:text-[2.65rem] xl:text-[3.05rem]">
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-12 md:grid-cols-12 md:gap-10 md:px-8 md:pt-20">
+        <AnimatedContent className="space-y-6 md:col-span-7" yOffset={24}>
+          <h1 className="font-display text-3xl leading-[1.06] font-extrabold tracking-tight uppercase sm:text-4xl lg:text-[2.85rem] xl:text-[3.45rem]">
             <span className="text-gradient block sm:whitespace-nowrap">
               WELCOME TO
             </span>
@@ -136,7 +136,7 @@ export default async function Home() {
         </AnimatedContent>
 
         {/* Hero Visual (ReactBits TiltedCard + Glassmorphic floating cards) */}
-        <AnimatedContent delay={0.12} className="relative md:col-span-6" yOffset={28}>
+        <AnimatedContent delay={0.12} className="relative md:col-span-5" yOffset={28}>
           <TiltedCard rotateAmplitude={12} scaleOnHover={1.03}>
             <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0b0b10] shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
               <img
