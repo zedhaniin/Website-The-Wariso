@@ -191,12 +191,12 @@ export default async function Home() {
             {
               num: "01",
               title: "Siapa The Wariso?",
-              desc: "Berawal dari ruang musik sekolah dan keinginan mengabadikan momen bersama, The Wariso tumbuh menjadi wadah ekspresi bermusik kami.",
+              desc: "Berawal dari keisengan saat kerja kelompok beralih ke panggung pentas seni hingga festival, The Wariso tumbuh menjadi wadah ekspresi bermusik kami.",
             },
             {
               num: "02",
               title: "Genre & Karakter",
-              desc: "Kombinasi energi Energetic Rock, Pop, dan balada emosional yang siap membakar panggung pensi maupun festival lokal.",
+              desc: "Kombinasi Rock, dan pop yang siap membakar panggung pentas seni maupun festival lokal.",
             },
             {
               num: "03",
