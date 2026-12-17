@@ -115,9 +115,9 @@ export default async function MemberDetailPage({ params }) {
   const socialItems = parseSocialItems(member.social_links);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24 md:px-8">
+    <div className="mx-auto max-w-6xl px-5 pt-6 pb-20 sm:px-6 sm:pt-8 sm:pb-24 md:px-8">
       {/* Top Bar: Back Button */}
-      <div className="mb-6 sm:mb-8">
+      <div className="mb-5 sm:mb-6">
         <Link
           href="/members"
           className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/10 sm:px-5 sm:py-2.5 sm:text-sm"
@@ -127,26 +127,26 @@ export default async function MemberDetailPage({ params }) {
         </Link>
       </div>
 
-      {/* Main Full-Bleed Split Member Card */}
+      {/* Main Full-Bleed Split Member Card (flexible height, photo matches content height) */}
       <BlurFade yOffset={16}>
         <SpotlightCard className="overflow-hidden">
-          <div className="grid md:h-[400px] md:grid-cols-12">
-            {/* Full-bleed Photo — cropped keeping face visible */}
+          <div className="grid md:min-h-[360px] md:grid-cols-12">
+            {/* Full-bleed Photo — stretches cleanly to match flexible right column */}
             <div className="relative aspect-[4/3] overflow-hidden bg-[#07070b] md:col-span-5 md:aspect-auto md:h-full">
               <img
                 src={optimizeImageUrl(member.photo_url, 900) || "/images/wariso.jpeg"}
                 alt={member.name}
                 decoding="async"
-                className="h-full w-full object-cover object-[50%_20%]"
+                className="h-full w-full object-cover object-[50%_20%] md:absolute md:inset-0"
               />
             </div>
 
-            {/* Clean Info Layout */}
-            <div className="flex flex-col justify-center space-y-4 p-5 sm:space-y-5 sm:p-11 md:col-span-7">
+            {/* Clean Flexible Info Layout */}
+            <div className="flex flex-col justify-center space-y-4 p-5 sm:p-8 lg:p-9 md:col-span-7">
               {/* Name + Numbering + Stats */}
-              <div className="space-y-3 sm:space-y-4">
+              <div className="space-y-3">
                 <div className="flex items-start justify-between gap-4">
-                  <h1 className="font-display text-3xl font-extrabold text-white sm:text-5xl">
+                  <h1 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-[2.75rem]">
                     {member.name}
                   </h1>
                   <span className="font-display text-3xl font-extrabold tracking-tight text-white/15 sm:text-4xl">
@@ -175,11 +175,11 @@ export default async function MemberDetailPage({ params }) {
               </div>
 
               {/* Divider + Bio */}
-              <div className="border-t border-white/10 pt-4 sm:pt-5">
+              <div className="border-t border-white/10 pt-3.5 sm:pt-4">
                 <h2 className="font-display text-base font-bold text-white sm:text-lg">
                   Tentang {member.name}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-400 sm:mt-2 sm:text-base">
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-400 sm:text-[0.95rem]">
                   {member.bio || "Anggota resmi band The Wariso."}
                 </p>
               </div>
