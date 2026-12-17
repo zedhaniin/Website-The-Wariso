@@ -1,4 +1,5 @@
 import { query, queryOne } from "@/lib/db";
+import { optimizeImageUrl } from "@/lib/imageUrl";
 import { parseSocialItems } from "@/lib/socials";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -6,7 +7,7 @@ import BlurFade from "../../components/ui/BlurFade";
 import { SpotlightCard } from "../../components/ui/MagicEffects";
 import SocialFollowPills from "./SocialFollowPills";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const fallbackMembersList = [
   {
@@ -133,8 +134,9 @@ export default async function MemberDetailPage({ params }) {
             {/* Full-bleed Photo — cropped keeping face visible */}
             <div className="relative aspect-[4/3] overflow-hidden bg-[#07070b] md:col-span-5 md:aspect-auto md:h-full">
               <img
-                src={member.photo_url || "/images/wariso.jpeg"}
+                src={optimizeImageUrl(member.photo_url, 900) || "/images/wariso.jpeg"}
                 alt={member.name}
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_20%]"
               />
             </div>
@@ -216,8 +218,10 @@ export default async function MemberDetailPage({ params }) {
               <SpotlightCard className="overflow-hidden transition-all duration-300 hover:-translate-y-1.5">
                 <div className="aspect-[16/10] overflow-hidden bg-[#07070b]">
                   <img
-                    src={ev.cover_photo_url || "/images/mpp_fest.jpeg"}
+                    src={optimizeImageUrl(ev.cover_photo_url, 600) || "/images/mpp_fest.jpeg"}
                     alt={ev.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

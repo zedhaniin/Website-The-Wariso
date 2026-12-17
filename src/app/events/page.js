@@ -1,10 +1,11 @@
 import { query } from "@/lib/db";
+import { optimizeImageUrl } from "@/lib/imageUrl";
 import Link from "next/link";
-import { ArrowRight, Mic2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BlurFade from "../components/ui/BlurFade";
 import { SpotlightCard } from "../components/ui/MagicEffects";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const mockEventsFallback = [
   {
@@ -82,8 +83,10 @@ export default async function EventsPage() {
                         }`}
                     >
                       <img
-                        src={event.cover_photo_url || "/images/mpp_fest.jpeg"}
+                        src={optimizeImageUrl(event.cover_photo_url, 900) || "/images/mpp_fest.jpeg"}
                         alt={event.title}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>

@@ -1,8 +1,9 @@
 import { query } from "@/lib/db";
+import { optimizeImageUrl } from "@/lib/imageUrl";
 import BlurFade from "../components/ui/BlurFade";
 import Masonry from "../components/ui/Masonry";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const mockGalleryFallback = [
   { id: 1, photo_url: "/images/wariso.jpeg", caption: "The Wariso Full Formasi" },
@@ -25,7 +26,12 @@ export default async function GalleryPage() {
     console.error("TiDB fetch gallery failed:", e);
   }
 
-  const displayGallery = gallery.length > 0 ? gallery : mockGalleryFallback;
+  const displayGallery = (
+    gallery.length > 0 ? gallery : mockGalleryFallback
+  ).map((item) => ({
+    ...item,
+    photo_url: optimizeImageUrl(item.photo_url, 900),
+  }));
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24 md:px-8">

@@ -1,4 +1,5 @@
 import { query } from "@/lib/db";
+import { optimizeImageUrl } from "@/lib/imageUrl";
 import { parseSocialItems } from "@/lib/socials";
 import Link from "next/link";
 import { Globe, User } from "lucide-react";
@@ -12,7 +13,7 @@ import {
   YouTubeIcon,
 } from "../components/ui/BrandIcons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const ICON_MAP = {
   instagram: InstagramIcon,
@@ -64,8 +65,10 @@ export default async function MembersPage() {
                   className="relative block aspect-[4/4] overflow-hidden sm:aspect-[4/5]"
                 >
                   <img
-                    src={member.photo_url || "/images/wariso.jpeg"}
+                    src={optimizeImageUrl(member.photo_url, 700) || "/images/wariso.jpeg"}
                     alt={member.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent" />

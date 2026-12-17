@@ -1,4 +1,5 @@
 import { query } from "@/lib/db";
+import { optimizeImageUrl } from "@/lib/imageUrl";
 import Link from "next/link";
 import { ArrowRight, Flame, Music2 } from "lucide-react";
 import RotatingText from "./components/ui/RotatingText";
@@ -8,7 +9,7 @@ import TiltedCard from "./components/ui/TiltedCard";
 import InteractiveHoverButton from "./components/ui/InteractiveHoverButton";
 import { SpotlightCard } from "./components/ui/MagicEffects";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const fallbackMembers = [
   { id: 1, name: "Aziz", role: "Vocalist", photo_url: "/images/aziz.jpeg" },
@@ -251,6 +252,8 @@ export default async function Home() {
                 <img
                   src={img.src}
                   alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover grayscale brightness-75 transition-all duration-500 group-hover:scale-108 group-hover:grayscale-0 group-hover:brightness-100 group-active:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-0" />
@@ -333,8 +336,10 @@ export default async function Home() {
                         }`}
                     >
                       <img
-                        src={member.photo_url || "/images/wariso.jpeg"}
+                        src={optimizeImageUrl(member.photo_url, 600) || "/images/wariso.jpeg"}
                         alt={member.name}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-108"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/20 to-transparent" />

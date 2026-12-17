@@ -1,4 +1,5 @@
 import { query, queryOne } from "@/lib/db";
+import { optimizeImageUrl } from "@/lib/imageUrl";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import BlurFade from "../../components/ui/BlurFade";
@@ -6,7 +7,7 @@ import { SpotlightCard } from "../../components/ui/MagicEffects";
 import EventDocsGrid from "./EventDocsGrid";
 import LineupAccordion from "./LineupAccordion";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const fallbackEventsData = {
   "1": {
@@ -104,12 +105,13 @@ export default async function EventDetailPage({ params }) {
     } catch { }
   }
 
-  const displayMembers =
+  const displayMembers = (
     parsedLineup.length > 0
       ? parsedLineup
       : members.length > 0
         ? members
-        : fallbackMembers;
+        : fallbackMembers
+  ).map((m) => ({ ...m, photo_url: optimizeImageUrl(m.photo_url, 700) }));
 
   const formattedDate = event.date
     ? new Date(event.date)
@@ -121,11 +123,12 @@ export default async function EventDetailPage({ params }) {
       .toUpperCase()
     : "";
 
-  const coverPhoto = event.cover_photo_url || "/images/mpp_fest.jpeg";
-  const documentation =
+  const coverPhoto = optimizeImageUrl(event.cover_photo_url, 1200) || "/images/mpp_fest.jpeg";
+  const documentation = (
     parsedDocs.length > 0
       ? parsedDocs
-      : fallbackEventsData[id]?.documentation || [coverPhoto];
+      : fallbackEventsData[id]?.documentation || [coverPhoto]
+  ).map((u) => optimizeImageUrl(u, 1000));
   const stageNum = !Number.isNaN(numericId)
     ? String(numericId).padStart(2, "0")
     : "01";
